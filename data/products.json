@@ -1,5 +1,5 @@
 {
-  "_readme": "Source of truth for every product on the site. Edit through /admin rather than by hand where possible. NOTE: there is deliberately NO price field - the Amazon Associates Operating Agreement forbids displaying prices unless they are served live by Amazon's own API with a retrieval timestamp. We say 'check price on Amazon' instead.",
+  "_readme": "Source of truth for the catalogue. Edit via /admin. PRICES: a price is only shown on the site when it also has a priceUpdatedAt date - Amazon requires any displayed price to carry the time it was retrieved. Saving a price in the admin stamps the date automatically. Verify every price against the live Amazon listing before launch.",
   "products": [
     {
       "slug": "sarkar-orion",
@@ -8,70 +8,57 @@
       "isSarkar": true,
       "published": true,
       "order": 1,
+      "color": "#c9bf6a",
+      "image": "",
       "tagline": "Citrus, lavender and early wins",
-      "family": "Fresh aromatic with a soft floral heart",
-      "size": "100 ml (3.38 fl oz)",
+      "family": "Fresh aromatic",
+      "size": "100 ml",
       "concentration": "Parfum · 25% oil concentration",
       "origin": "Formulated in France",
       "notes": {
-        "top": [
-          "Lavender",
-          "Lemon"
-        ],
-        "heart": [
-          "Geranium",
-          "Rose",
-          "Cherry"
-        ],
-        "base": [
-          "Patchouli",
-          "Sandalwood",
-          "Musk"
-        ]
+        "top": ["Lavender", "Lemon"],
+        "heart": ["Geranium", "Rose", "Cherry"],
+        "base": ["Patchouli", "Sandalwood", "Musk"]
       },
-      "longevity": "Brand states up to 8 hours",
+      "longevity": "Up to 8 hours",
       "season": "Best in warm weather, wearable year-round",
-      "occasions": [
-        "Everyday wear",
-        "Workdays",
-        "Morning errands",
-        "Travel"
-      ],
+      "occasions": ["Everyday wear", "Workdays", "Travel"],
       "asin": "B0GSZN5SSZ",
       "amazonUrl": "",
-      "summary": "Orion is the easy, daytime-fresh entry in the Sarkar line: a lemon-and-lavender opening over a rose-geranium heart, landing on patchouli, sandalwood and musk. The most versatile of the four.",
+      "price": 1199,
+      "mrp": 1499,
+      "priceUpdatedAt": "2026-08-08",
+      "summary": "The easy, daytime-fresh entry in the Sarkar line: a lemon-and-lavender opening over a rose-geranium heart, landing on patchouli, sandalwood and musk. The most versatile of the four.",
       "analysis": [
-        "On paper Orion is a modern take on the aromatic fougère - the lavender-and-citrus template that has underpinned everyday men's fragrance since Jicky, here made unisex and softened considerably. The lemon does the early lifting, lavender gives it that clean, slightly herbal spine, and the pairing reads bright without tipping into the sharp, cheap citrus that dominates this price bracket in India.",
-        "The interesting decision is the heart. Geranium and rose are both classically 'fougère adjacent' - geranium in particular has a green, rosy, faintly minty facet that bridges lavender to florals without making the whole thing smell like a bouquet. The cherry is the outlier. Used in small doses cherry adds a slightly sweet, almond-tinged roundness rather than an obvious fruit note, and it is likely there to stop the composition reading austere.",
-        "The base is where the 25% concentration should pay off. Patchouli, sandalwood and musk is a grounded, skin-close trio; sandalwood in particular gives a creamy finish that carries lavender well. This is a base built for longevity rather than projection, which is consistent with the brand's 8-hour claim - expect it to sit close to the skin in the back half rather than fill a room.",
-        "Positioning-wise, Orion is the safest of the four and the one to start with if you are buying blind. It is the least likely to clash with an office, a commute or a warm Indian afternoon, and the least likely to be the wrong choice as a gift."
+        "Orion is a modern take on the aromatic fougère - the lavender-and-citrus template that has underpinned everyday fragrance for over a century, here made unisex and softened considerably. The lemon does the early lifting, lavender gives it a clean, slightly herbal spine, and the pairing reads bright without tipping into the sharp, cheap citrus common at this price.",
+        "The heart is the interesting part. Geranium has a green, rosy, faintly minty facet that bridges lavender to florals without making the whole thing smell like a bouquet, and the cherry adds a sweet, almond-tinged roundness rather than an obvious fruit note.",
+        "The base is where the 25% concentration pays off. Patchouli, sandalwood and musk is a grounded, skin-close trio, with sandalwood giving a creamy finish that carries lavender well. Built for longevity rather than projection - expect it close to the skin in the back half."
       ],
       "pros": [
         "The most versatile of the four - office, daytime and warm weather all work",
         "Lavender-citrus opening is broadly liked and genuinely unisex",
-        "Sandalwood and musk base is a step up from the synthetic-woody finish common at this price",
-        "Sensible blind-buy or first Sarkar"
+        "Sandalwood and musk base is a step up from the synthetic finish common at this price"
       ],
       "cons": [
         "The safest and least distinctive scent in the range",
-        "Fresh citrus openings are inherently short-lived - the character shifts within the first hour",
-        "Close-to-skin in the dry-down, so not the pick if you want projection"
+        "Fresh citrus openings shift within the first hour",
+        "Close to the skin in the dry-down, so not the pick if you want projection"
       ],
-      "bestFor": "Someone who wants one perfume that works every day, and does not want to think about it.",
+      "bestFor": "One perfume that works every day, without thinking about it",
       "handsOnReview": "",
       "rating": null,
       "faq": [
         {
           "q": "Is Sarkar Orion unisex?",
-          "a": "Yes. All four Sarkar fragrances are marketed as unisex, and Orion is the most obviously so - the lavender-citrus-rose structure sits on the neutral ground between traditionally masculine fougère and floral."
+          "a": "Yes. All four Sarkar fragrances are unisex, and Orion is the most obviously so - the lavender-citrus-rose structure sits on neutral ground between fougère and floral."
         },
         {
           "q": "How long does Sarkar Orion last?",
-          "a": "Sarkar states up to 8 hours. Real-world longevity always depends on skin type, weather and how much you apply - fresh citrus openings in particular fade fastest, so expect the character to change within the first hour and the woody-musk base to carry the rest."
+          "a": "Up to 8 hours per the brand. Real longevity depends on skin type, weather and how much you apply. Fresh citrus openings fade fastest, so expect the character to change within the first hour and the woody-musk base to carry the rest."
         },
         {
           "q": "Is Orion a good first Sarkar perfume?",
-          "a": "It is the one to start with if you are buying without smelling. It is the most versatile and the least likely to be wrong for an occasion. If you specifically want an evening or wedding scent, Throne and Regal are the better picks."
+          "a": "It is the one to start with if you are buying without smelling it. Most versatile, least likely to be wrong for an occasion. If you want an evening or wedding scent, choose Throne or Regal."
         }
       ]
     },
@@ -82,57 +69,43 @@
       "isSarkar": true,
       "published": true,
       "order": 2,
+      "color": "#6f9e8f",
+      "image": "",
       "tagline": "Crisp citrus, spice and quiet authority",
       "family": "Fresh woody spicy",
-      "size": "100 ml (3.38 fl oz)",
+      "size": "100 ml",
       "concentration": "Parfum · 25% oil concentration",
       "origin": "Formulated in France",
       "notes": {
-        "top": [
-          "Lemon",
-          "Eucalyptus",
-          "Bergamot"
-        ],
-        "heart": [
-          "Pepper",
-          "Cardamom",
-          "Conifer"
-        ],
-        "base": [
-          "Musk",
-          "Cedarwood",
-          "Patchouli"
-        ]
+        "top": ["Lemon", "Eucalyptus", "Bergamot"],
+        "heart": ["Pepper", "Cardamom", "Conifer"],
+        "base": ["Musk", "Cedarwood", "Patchouli"]
       },
-      "longevity": "Brand states up to 8 hours",
+      "longevity": "Up to 8 hours",
       "season": "Year-round, particularly good in humidity",
-      "occasions": [
-        "Office",
-        "Meetings",
-        "First impressions",
-        "Client lunches"
-      ],
+      "occasions": ["Office", "Meetings", "Client lunches"],
       "asin": "",
       "amazonUrl": "",
-      "summary": "Noble is the office fragrance of the Sarkar range: a lemon-eucalyptus-bergamot opening, a peppery cardamom and conifer heart, and a dry cedarwood-musk base. Clean and composed rather than loud.",
+      "price": 1199,
+      "mrp": 1499,
+      "priceUpdatedAt": "2026-08-08",
+      "summary": "The office fragrance of the range: a lemon-eucalyptus-bergamot opening, a peppery cardamom and conifer heart, and a dry cedarwood-musk base. Clean and composed rather than loud.",
       "analysis": [
-        "Noble is the most tightly briefed scent in the line - it is built to do one job, and the note list shows it. The triple-citrus-and-eucalyptus opening is deliberately astringent. Eucalyptus is a bracing, almost medicinal note that reads as 'clean' in the way a well-run room reads as clean, and pairing it with bergamot rather than pure lemon keeps it from smelling like a surface spray.",
-        "The heart is the part worth paying attention to. Pepper and cardamom are dry, aromatic spices rather than warm gourmand ones - cardamom especially has a cool, slightly camphorous edge that extends the eucalyptus rather than fighting it. The conifer note is the smart addition: pine and fir accords give a resinous, outdoorsy transparency that stops the spice from reading heavy in humid weather. This is a composition that has clearly been tested against Indian summers.",
-        "The base drops the brightness entirely and settles into cedarwood, patchouli and musk - dry, woody, unsweetened. There is no vanilla or amber to round it off, which is a discipline choice. It means Noble stays professional to the end instead of turning cosy after four hours.",
-        "Against Orion, the difference is intent. Orion is pleasant; Noble is composed. If your day involves being taken seriously by people sitting across a table from you, Noble is the more considered choice of the two, and the spice-over-wood structure gives it more character than its brief strictly required."
+        "Noble is the most tightly briefed scent in the line - built to do one job. The triple-citrus-and-eucalyptus opening is deliberately astringent. Eucalyptus is a bracing note that reads as clean, and pairing it with bergamot rather than pure lemon keeps it from smelling like a surface spray.",
+        "Pepper and cardamom are dry, aromatic spices rather than warm gourmand ones - cardamom especially has a cool, slightly camphorous edge that extends the eucalyptus rather than fighting it. The conifer note gives a resinous transparency that stops the spice reading heavy in humid weather.",
+        "The base drops the brightness and settles into cedarwood, patchouli and musk - dry, woody, unsweetened. No vanilla or amber to round it off, so it stays professional to the end instead of turning cosy after four hours."
       ],
       "pros": [
-        "Genuinely well-judged office scent - present without being noticed",
+        "Well-judged office scent - present without being noticed",
         "Eucalyptus and conifer keep it wearable in heat and humidity",
-        "Dry, unsweetened cedar base does not turn cloying late in the day",
-        "More characterful than most 'safe' work fragrances"
+        "Dry, unsweetened cedar base does not turn cloying late in the day"
       ],
       "cons": [
-        "Deliberately restrained - it is not meant to turn heads",
+        "Deliberately restrained - not meant to turn heads",
         "The eucalyptus opening reads sharp or medicinal to some people",
-        "Overlaps with Orion in the daytime-fresh slot; owning both is redundant"
+        "Overlaps with Orion in the daytime slot; owning both is redundant"
       ],
-      "bestFor": "Work. Meetings, interviews, and any room where you want to be remembered for what you said.",
+      "bestFor": "Work, meetings and interviews",
       "handsOnReview": "",
       "rating": null,
       "faq": [
@@ -142,11 +115,7 @@
         },
         {
           "q": "What is the difference between Sarkar Noble and Orion?",
-          "a": "Both are fresh daytime scents, but Orion is softer and slightly floral - lavender, rose and sandalwood. Noble is drier and spicier - eucalyptus, pepper, cardamom and cedarwood, with no floral heart and no sweetness in the base. Orion is the versatile everyday pick; Noble is the sharper, more formal one."
-        },
-        {
-          "q": "Does Sarkar Noble work in hot weather?",
-          "a": "It should be one of the better performers in heat. Eucalyptus and conifer accords stay transparent as temperature rises, whereas warm amber and leather notes - as in Throne and Regal - amplify and can become overwhelming."
+          "a": "Orion is softer and slightly floral - lavender, rose, sandalwood. Noble is drier and spicier - eucalyptus, pepper, cardamom, cedarwood, with no floral heart and no sweetness in the base."
         }
       ]
     },
@@ -157,71 +126,53 @@
       "isSarkar": true,
       "published": true,
       "order": 3,
+      "color": "#a8682d",
+      "image": "",
       "tagline": "Smoke, leather and the final say",
-      "family": "Leather amber with a spiced fruity opening",
-      "size": "100 ml (3.38 fl oz)",
+      "family": "Leather amber",
+      "size": "100 ml",
       "concentration": "Parfum · 25% oil concentration",
       "origin": "Formulated in France",
       "notes": {
-        "top": [
-          "Cardamom",
-          "Ginger",
-          "Tart raspberry"
-        ],
-        "heart": [
-          "Leather",
-          "Vanilla"
-        ],
-        "base": [
-          "Amber",
-          "Patchouli",
-          "Cedarwood"
-        ]
+        "top": ["Cardamom", "Ginger", "Tart raspberry"],
+        "heart": ["Leather", "Vanilla"],
+        "base": ["Amber", "Patchouli", "Cedarwood"]
       },
-      "longevity": "Brand states up to 10 hours",
+      "longevity": "Up to 10 hours",
       "season": "Cooler weather and evenings",
-      "occasions": [
-        "Late dinners",
-        "Long drives",
-        "Night out",
-        "Date night"
-      ],
+      "occasions": ["Late dinners", "Long drives", "Date night"],
       "asin": "",
       "amazonUrl": "",
-      "summary": "Throne is the statement scent of the range and the most expensive: spiced ginger and tart raspberry over a leather-and-vanilla heart, finishing on amber, patchouli and cedarwood. Evening wear, cooler weather.",
+      "price": 1999,
+      "mrp": 2499,
+      "priceUpdatedAt": "2026-08-08",
+      "summary": "The statement scent of the range: spiced ginger and tart raspberry over a leather-and-vanilla heart, finishing on amber, patchouli and cedarwood. Evening wear, cooler weather.",
       "analysis": [
-        "Throne is the one doing something. The opening - cardamom, ginger and a tart raspberry - is a recognisably contemporary move: fruity-spicy top notes over leather have driven the last decade of niche-influenced designer perfumery, because the fruit adds an immediate hit of brightness that leather alone cannot provide. The raspberry here is specified as tart rather than jammy, which matters; it keeps the opening from reading sugary.",
-        "The heart is the selling point. Leather paired with vanilla is a deliberately soft leather - not the smoky birch-tar, dark-tobacco kind, but the suede-adjacent, rounded version. Vanilla sands the edges off, which makes Throne considerably more wearable than a leather note usually is, at the cost of some of the bite the marketing language implies. Treat 'smoke' as atmosphere rather than a literal smoky accord.",
-        "Amber, patchouli and cedarwood underneath is a classic warm-woody close, and combined with 25% oil this is the composition in the range most likely to actually deliver its 10-hour claim - amber and patchouli are heavy, slow-evaporating materials that reward high concentration. Expect real projection in the first two hours and a warm skin scent well into the night.",
-        "It is also the priciest of the four, and that appears to be reflected in the materials rather than being arbitrary - leather accords and quality amber are more expensive to build than citrus. If you are buying one Sarkar to be noticed in, this is it. If you work in a small shared office, it is the wrong one."
+        "Throne is the one doing something. Cardamom, ginger and tart raspberry over leather is a recognisably contemporary move - fruity-spicy tops over leather have driven the last decade of niche-influenced perfumery, because the fruit adds brightness leather alone cannot provide. Tart rather than jammy keeps the opening from reading sugary.",
+        "The heart is the selling point. Leather paired with vanilla is a deliberately soft leather - suede-adjacent rather than smoky birch-tar. Vanilla sands the edges off, making it considerably more wearable than a leather note usually is, at the cost of some bite the marketing implies.",
+        "Amber, patchouli and cedarwood underneath is a classic warm-woody close, and combined with 25% oil this is the composition most likely to deliver its 10-hour claim. Expect real projection in the first two hours and a warm skin scent well into the night."
       ],
       "pros": [
         "The most distinctive and memorable scent in the line",
         "Soft leather-and-vanilla heart is far more wearable than typical leather fragrances",
-        "Amber-patchouli base is the most likely in the range to genuinely last all evening",
         "Strong projection - it announces itself"
       ],
       "cons": [
         "The most expensive of the four",
         "Too warm and too loud for daytime office wear or hot afternoons",
-        "'Smoke' in the marketing oversells it - the leather here is soft, not tarry",
-        "Sweet vanilla-fruit facets will not suit everyone"
+        "'Smoke' in the marketing oversells it - the leather here is soft, not tarry"
       ],
-      "bestFor": "Evenings out, cold weather, and the occasions where being noticed is the point.",
+      "bestFor": "Evenings out and cold weather",
       "handsOnReview": "",
       "rating": null,
       "faq": [
         {
-          "q": "Why is Sarkar Throne more expensive than the others?",
-          "a": "Throne sits at a higher price point than Orion, Noble and Regal. Leather accords and quality amber materials cost more to build than citrus and aromatic notes, so the gap is consistent with the composition rather than arbitrary. Check current pricing on Amazon - it changes."
-        },
-        {
           "q": "Is Sarkar Throne too strong for office wear?",
-          "a": "For most offices, yes. The amber-patchouli-leather structure projects and amplifies in warmth. Noble is the range's office scent; Throne is for evenings and cooler weather. If you do wear it to work, one spray is plenty."
+          "a": "For most offices, yes. The amber-patchouli-leather structure projects and amplifies in warmth. Noble is the office scent; Throne is for evenings and cooler weather. One spray if you do wear it to work."
         },
         {
           "q": "Does Sarkar Throne actually smell smoky?",
-          "a": "Based on the composition, expect suede-soft leather rounded with vanilla rather than a genuinely smoky birch-tar or incense accord. 'Smoke' in the brand's copy is describing mood more than materials."
+          "a": "Expect suede-soft leather rounded with vanilla rather than a genuinely smoky birch-tar or incense accord. 'Smoke' in the brand's copy describes mood more than materials."
         }
       ]
     },
@@ -232,74 +183,433 @@
       "isSarkar": true,
       "published": true,
       "order": 4,
+      "color": "#7a4b63",
+      "image": "",
       "tagline": "Oud, amber and old-world patience",
       "family": "Oud, smoky, musky",
-      "size": "100 ml (3.38 fl oz)",
+      "size": "100 ml",
       "concentration": "Parfum · 25% oil concentration",
       "origin": "Developed in Spain",
       "notes": {
-        "top": [
-          "Oud",
-          "Labdanum"
-        ],
-        "heart": [
-          "Saffron",
-          "Cedarwood",
-          "Patchouli"
-        ],
-        "base": [
-          "Amber",
-          "Leather",
-          "Musk"
-        ]
+        "top": ["Oud", "Labdanum"],
+        "heart": ["Saffron", "Cedarwood", "Patchouli"],
+        "base": ["Amber", "Leather", "Musk"]
       },
-      "longevity": "Brand states up to 10 hours",
+      "longevity": "Up to 10 hours",
       "season": "Cool weather, evenings, winter weddings",
-      "occasions": [
-        "Weddings",
-        "Black-tie",
-        "Festivals",
-        "Formal celebrations"
-      ],
+      "occasions": ["Weddings", "Black-tie", "Festivals"],
       "asin": "",
       "amazonUrl": "",
-      "summary": "Regal is the oud in the range: oud and labdanum from the first spray, saffron and cedarwood through the middle, amber, leather and musk underneath. Built for weddings and formal occasions.",
+      "price": 1199,
+      "mrp": 1499,
+      "priceUpdatedAt": "2026-08-08",
+      "summary": "The oud in the range: oud and labdanum from the first spray, saffron and cedarwood through the middle, amber, leather and musk underneath. Built for weddings and formal occasions.",
       "analysis": [
-        "Putting oud in the top notes is an unusual structural choice and tells you what Regal is for. Oud is normally a base material - heavy, slow, something you arrive at. Listing it up top signals that the composition opens dark rather than building to it, so there is no bright introduction to ease you in. That is a confident decision for a mainstream-priced launch, and it is squarely aimed at the Indian and Middle Eastern preference for oud as a formal, celebratory scent.",
-        "Labdanum alongside it is the tell for how this will actually smell. Labdanum is a resin - warm, ambery, slightly leathery and honeyed - and it is the traditional partner that keeps oud from going purely medicinal or barnyard. Together they read rich and balsamic more than austere.",
-        "Saffron in the heart is the classic oud accompaniment, and for good reason: it adds a dry, faintly leathery, slightly metallic glow that lifts oud out of heaviness. This saffron-oud-rose lineage runs through most of modern oud perfumery. Cedarwood and patchouli add structure so the middle does not collapse into pure resin.",
-        "The base - amber, leather, musk - overlaps heavily with Throne's warm close, which makes these two the natural rivals in the range. The difference is the route there: Throne opens fruity and spiced and turns soft-leathery, while Regal opens dark and resinous and stays formal throughout. Throne is a night out. Regal is a wedding.",
-        "One realistic caveat: at this price point the oud will be a reconstructed accord, not distilled agarwood oil, which genuinely costs more per gram than gold. That is completely standard and not a criticism - virtually every oud fragrance under five figures works this way - but set expectations accordingly."
+        "Putting oud in the top notes is unusual and tells you what Regal is for. Oud is normally a base material - heavy, slow, something you arrive at. Listing it up top signals that the composition opens dark rather than building to it, so there is no bright introduction to ease you in.",
+        "Labdanum alongside it is the tell for how this actually smells. Labdanum is a resin - warm, ambery, slightly leathery and honeyed - and it is the traditional partner that keeps oud from going medicinal. Together they read rich and balsamic more than austere.",
+        "Saffron in the heart is the classic oud accompaniment: a dry, faintly leathery glow that lifts oud out of heaviness. The amber-leather-musk base overlaps with Throne, which makes these two the natural rivals in the range. Throne is a night out; Regal is a wedding.",
+        "One realistic caveat: at this price the oud is a reconstructed accord, not distilled agarwood oil, which costs more per gram than gold. That is standard for every oud fragrance under five figures, but worth setting expectations."
       ],
       "pros": [
         "Genuine oud character at an accessible price point",
         "Saffron and labdanum keep it warm and rich rather than harsh",
-        "The obvious pick for Indian weddings and formal winter occasions",
-        "Amber-leather-musk base is built to last the full event"
+        "The obvious pick for Indian weddings and formal winter occasions"
       ],
       "cons": [
-        "Opens dark immediately - there is no easy introduction",
+        "Opens dark immediately - no easy introduction",
         "Far too heavy for daytime, office or hot weather",
-        "Shares a warm amber-leather base with Throne, so the two overlap",
-        "Reconstructed oud accord, as at any mainstream price - not distilled agarwood"
+        "Reconstructed oud accord, as at any mainstream price"
       ],
-      "bestFor": "Weddings, receptions and formal winter evenings where the dress code is serious.",
+      "bestFor": "Weddings, receptions and formal winter evenings",
       "handsOnReview": "",
       "rating": null,
       "faq": [
         {
           "q": "Is Sarkar Regal real oud?",
-          "a": "It uses an oud accord - a reconstruction built from other materials - rather than distilled agarwood oil. That is standard for every oud fragrance at a mainstream price, because real agarwood oil costs more per gram than gold. It is not a mark against the perfume, just a realistic expectation to set."
+          "a": "It uses an oud accord - a reconstruction built from other materials - rather than distilled agarwood oil. That is standard for every oud fragrance at a mainstream price, because real agarwood oil costs more per gram than gold."
         },
         {
-          "q": "Sarkar Throne or Sarkar Regal - which should I buy?",
-          "a": "Both are warm evening scents sharing an amber-leather-musk base. Throne opens with spiced fruit and turns into soft leather and vanilla - it is the night-out, date, long-drive option. Regal opens with oud and labdanum and stays formal and resinous - it is the wedding and black-tie option. Buy Throne for social evenings, Regal for ceremonies."
-        },
-        {
-          "q": "Can I wear Sarkar Regal in summer?",
-          "a": "It is not the right tool. Oud, amber and labdanum all amplify in heat, and a fragrance built for a winter wedding becomes overwhelming on a humid afternoon. Orion or Noble are the warm-weather picks in this range."
+          "q": "Sarkar Throne or Sarkar Regal?",
+          "a": "Both are warm evening scents sharing an amber-leather-musk base. Throne opens with spiced fruit and turns into soft leather and vanilla - the night-out option. Regal opens with oud and stays formal - the wedding and black-tie option."
         }
       ]
+    },
+
+    {
+      "slug": "dior-sauvage-edp",
+      "name": "Sauvage Eau de Parfum",
+      "brand": "Dior",
+      "isSarkar": false,
+      "published": true,
+      "order": 10,
+      "color": "#3f5d7a",
+      "image": "",
+      "tagline": "The benchmark modern ambroxan fragrance",
+      "family": "Aromatic amber",
+      "size": "100 ml",
+      "concentration": "Eau de Parfum",
+      "origin": "France",
+      "notes": {
+        "top": ["Bergamot", "Mandarin"],
+        "heart": ["Sichuan pepper", "Lavender", "Star anise", "Nutmeg"],
+        "base": ["Ambroxan", "Vanilla", "Cedar"]
+      },
+      "longevity": "8-10 hours",
+      "season": "Year-round, excellent in cooler weather",
+      "occasions": ["Everyday", "Evening", "Office"],
+      "asin": "",
+      "amazonUrl": "",
+      "price": null,
+      "mrp": null,
+      "priceUpdatedAt": "",
+      "summary": "Probably the most recognisable men's fragrance of the last decade. Bergamot and pepper over a huge ambroxan base - crowd-pleasing, powerful and almost impossible to get wrong.",
+      "analysis": [
+        "Sauvage's success comes down to ambroxan, a synthetic that smells warm, mineral, slightly salty and enormously diffusive. The EDP version dials up the vanilla and softens the pepper compared with the original EDT, making it richer and better suited to cool weather.",
+        "It is genuinely ubiquitous, which is either the point or the problem depending on your view. If you want to smell distinctive, look elsewhere. If you want something that reliably works and that most people already like, this is the safest bottle in the category."
+      ],
+      "pros": [
+        "Exceptional projection and longevity",
+        "Almost universally liked",
+        "The EDP is warmer and more refined than the original EDT"
+      ],
+      "cons": [
+        "Extremely common - you will smell it on other people",
+        "Ambroxan-heavy compositions read harsh to a minority of noses",
+        "Significantly more expensive than the Sarkar range"
+      ],
+      "bestFor": "A reliable signature scent that works almost everywhere",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": []
+    },
+    {
+      "slug": "chanel-bleu-de-chanel-edp",
+      "name": "Bleu de Chanel Eau de Parfum",
+      "brand": "Chanel",
+      "isSarkar": false,
+      "published": true,
+      "order": 11,
+      "color": "#2f4a6d",
+      "image": "",
+      "tagline": "Citrus, incense and sandalwood - the formal option",
+      "family": "Woody aromatic",
+      "size": "100 ml",
+      "concentration": "Eau de Parfum",
+      "origin": "France",
+      "notes": {
+        "top": ["Grapefruit", "Lemon", "Mint", "Pink pepper"],
+        "heart": ["Ginger", "Nutmeg", "Jasmine"],
+        "base": ["Incense", "Vetiver", "Cedar", "Sandalwood"]
+      },
+      "longevity": "8-10 hours",
+      "season": "Year-round",
+      "occasions": ["Office", "Formal", "Evening"],
+      "asin": "",
+      "amazonUrl": "",
+      "price": null,
+      "mrp": null,
+      "priceUpdatedAt": "",
+      "summary": "The grown-up alternative to Sauvage. A citrus and ginger opening over incense, vetiver and sandalwood - smoother, drier and more formal.",
+      "analysis": [
+        "Where Sauvage is loud, Bleu de Chanel is composed. The opening is bright but brief, and the fragrance spends most of its life in a smoky-woody register built on incense and sandalwood that reads expensive rather than attention-seeking.",
+        "It is the better choice for offices, formal events and anywhere you want to smell deliberate. The EDP sits between the lighter EDT and the richer Parfum concentration."
+      ],
+      "pros": [
+        "Refined and versatile - works from desk to dinner",
+        "Smooth incense-sandalwood dry-down",
+        "Ages well; not tied to a trend"
+      ],
+      "cons": [
+        "Premium pricing",
+        "Less immediately impressive than louder alternatives",
+        "The bright opening does not last long"
+      ],
+      "bestFor": "Formal wear and offices where subtlety matters",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": []
+    },
+    {
+      "slug": "armaf-club-de-nuit-intense-man",
+      "name": "Club de Nuit Intense Man",
+      "brand": "Armaf",
+      "isSarkar": false,
+      "published": true,
+      "order": 12,
+      "color": "#2b3a4a",
+      "image": "",
+      "tagline": "The value benchmark - huge performance for the money",
+      "family": "Woody fruity",
+      "size": "105 ml",
+      "concentration": "Eau de Toilette",
+      "origin": "UAE",
+      "notes": {
+        "top": ["Lemon", "Blackcurrant", "Apple", "Bergamot", "Pineapple"],
+        "heart": ["Birch", "Jasmine", "Rose"],
+        "base": ["Musk", "Vanilla", "Ambergris", "Patchouli"]
+      },
+      "longevity": "10+ hours",
+      "season": "Year-round, best in cooler weather",
+      "occasions": ["Evening", "Weddings", "Night out"],
+      "asin": "",
+      "amazonUrl": "",
+      "price": null,
+      "mrp": null,
+      "priceUpdatedAt": "",
+      "summary": "One of the best-selling fragrances in India for good reason: pineapple and blackcurrant over smoky birch, with performance that outlasts bottles costing many times more.",
+      "analysis": [
+        "Club de Nuit Intense is famous as a close interpretation of Creed's Aventus, at a small fraction of the price. The fruity opening and smoky birch heart follow the same blueprint, and the projection is genuinely enormous.",
+        "It is not subtle, and the smoky birch can read harsh in the first fifteen minutes. Wait it out - the dry-down is where it earns its reputation. For the money there is very little that competes."
+      ],
+      "pros": [
+        "Outstanding performance for the price",
+        "Distinctive fruity-smoky character",
+        "Widely available in India"
+      ],
+      "cons": [
+        "Very common at weddings and parties",
+        "The opening can be harsh for the first quarter hour",
+        "Too loud for a shared office"
+      ],
+      "bestFor": "Big occasions on a sensible budget",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": []
+    },
+    {
+      "slug": "versace-eros-edt",
+      "name": "Eros Eau de Toilette",
+      "brand": "Versace",
+      "isSarkar": false,
+      "published": true,
+      "order": 13,
+      "color": "#2f7d8c",
+      "image": "",
+      "tagline": "Mint, apple and vanilla - loud and young",
+      "family": "Aromatic fougère",
+      "size": "100 ml",
+      "concentration": "Eau de Toilette",
+      "origin": "Italy",
+      "notes": {
+        "top": ["Mint", "Green apple", "Lemon"],
+        "heart": ["Tonka bean", "Ambroxan", "Geranium"],
+        "base": ["Vanilla", "Vetiver", "Oakmoss", "Cedar"]
+      },
+      "longevity": "8+ hours",
+      "season": "Cooler weather and evenings",
+      "occasions": ["Night out", "Parties", "Date night"],
+      "asin": "",
+      "amazonUrl": "",
+      "price": null,
+      "mrp": null,
+      "priceUpdatedAt": "",
+      "summary": "Cool mint and green apple over a sweet vanilla-tonka base. Unmistakable, extremely long-lasting, and squarely aimed at nights out.",
+      "analysis": [
+        "Eros opens with a striking mint-and-apple accord that few other fragrances attempt, then settles into a sweet vanilla and tonka base. The contrast between cool top and warm base is what makes it memorable.",
+        "It is a young, confident, deliberately loud fragrance. Excellent for evenings and parties; a poor choice for an office or a hot afternoon, where the sweetness becomes overwhelming."
+      ],
+      "pros": [
+        "Instantly recognisable mint-apple opening",
+        "Very strong longevity and projection",
+        "Reliable crowd-pleaser for nights out"
+      ],
+      "cons": [
+        "Sweet and loud - not office appropriate",
+        "Reads young",
+        "Poor performer in heat"
+      ],
+      "bestFor": "Nights out and cold-weather evenings",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": []
+    },
+    {
+      "slug": "paco-rabanne-1-million-edt",
+      "name": "1 Million Eau de Toilette",
+      "brand": "Paco Rabanne",
+      "isSarkar": false,
+      "published": true,
+      "order": 14,
+      "color": "#c9a227",
+      "image": "",
+      "tagline": "Cinnamon, leather and unapologetic swagger",
+      "family": "Woody spicy",
+      "size": "100 ml",
+      "concentration": "Eau de Toilette",
+      "origin": "France",
+      "notes": {
+        "top": ["Blood mandarin", "Grapefruit", "Mint"],
+        "heart": ["Cinnamon", "Rose", "Spices"],
+        "base": ["Leather", "Amber", "Patchouli", "White wood"]
+      },
+      "longevity": "8+ hours",
+      "season": "Cooler weather, evenings",
+      "occasions": ["Night out", "Parties", "Winter"],
+      "asin": "",
+      "amazonUrl": "",
+      "price": null,
+      "mrp": null,
+      "priceUpdatedAt": "",
+      "summary": "A spicy cinnamon-and-leather signature in a gold bar bottle. Bold, sweet and instantly identifiable.",
+      "analysis": [
+        "1 Million built its reputation on a cinnamon-rose-leather accord that was genuinely novel when it launched and is now widely imitated. It is warm, spicy and quite sweet.",
+        "Best in cold weather and after dark. In heat the cinnamon and amber amplify quickly and it can become cloying - two sprays is the maximum."
+      ],
+      "pros": [
+        "Distinctive spicy-leather signature",
+        "Strong projection",
+        "Popular and widely liked at parties"
+      ],
+      "cons": [
+        "Sweet - polarising",
+        "Not suitable for daytime heat",
+        "Very widely worn"
+      ],
+      "bestFor": "Winter evenings and parties",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": []
+    },
+    {
+      "slug": "jean-paul-gaultier-le-male-edt",
+      "name": "Le Male Eau de Toilette",
+      "brand": "Jean Paul Gaultier",
+      "isSarkar": false,
+      "published": true,
+      "order": 15,
+      "color": "#7fa8c9",
+      "image": "",
+      "tagline": "Lavender, vanilla and a modern classic",
+      "family": "Aromatic fougère",
+      "size": "125 ml",
+      "concentration": "Eau de Toilette",
+      "origin": "France",
+      "notes": {
+        "top": ["Mint", "Lavender", "Bergamot", "Cardamom"],
+        "heart": ["Cinnamon", "Orange blossom", "Cumin"],
+        "base": ["Vanilla", "Tonka bean", "Sandalwood", "Amber"]
+      },
+      "longevity": "8+ hours",
+      "season": "Cooler weather, evenings",
+      "occasions": ["Evening", "Date night", "Winter"],
+      "asin": "",
+      "amazonUrl": "",
+      "price": null,
+      "mrp": null,
+      "priceUpdatedAt": "",
+      "summary": "The fragrance that made sweet vanilla acceptable in men's perfumery. Mint and lavender over a warm vanilla-tonka base, in the sailor-torso bottle.",
+      "analysis": [
+        "Le Male has been in continuous production since 1995 and remains one of the most influential fragrances ever released - the lavender-vanilla accord it popularised underpins a huge amount of what followed.",
+        "It is sweet, warm and comforting rather than sharp. The cumin in the heart gives it a slightly skin-like warmth that some people love and others find too intimate."
+      ],
+      "pros": [
+        "A genuine modern classic",
+        "Warm, comforting and distinctive",
+        "Large bottle sizes offer good value"
+      ],
+      "cons": [
+        "Sweet vanilla is not for everyone",
+        "The cumin note divides opinion",
+        "Too heavy for hot weather"
+      ],
+      "bestFor": "Cold-weather evenings and date nights",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": []
+    },
+    {
+      "slug": "davidoff-cool-water-edt",
+      "name": "Cool Water Eau de Toilette",
+      "brand": "Davidoff",
+      "isSarkar": false,
+      "published": true,
+      "order": 16,
+      "color": "#4f8fb0",
+      "image": "",
+      "tagline": "The original aquatic - still the best value in fresh",
+      "family": "Aromatic aquatic",
+      "size": "125 ml",
+      "concentration": "Eau de Toilette",
+      "origin": "Switzerland",
+      "notes": {
+        "top": ["Mint", "Lavender", "Coriander", "Rosemary"],
+        "heart": ["Sandalwood", "Neroli", "Geranium", "Jasmine"],
+        "base": ["Musk", "Cedar", "Tobacco", "Amber", "Oakmoss"]
+      },
+      "longevity": "5-7 hours",
+      "season": "Hot weather, summer",
+      "occasions": ["Everyday", "Summer", "Office"],
+      "asin": "",
+      "amazonUrl": "",
+      "price": null,
+      "mrp": null,
+      "priceUpdatedAt": "",
+      "summary": "The fragrance that invented the aquatic category in 1988 and still one of the best hot-weather buys at any price.",
+      "analysis": [
+        "Cool Water defined what 'fresh' means in modern perfumery, and virtually every aquatic since owes it something. Mint and lavender over a clean musky base - simple, effective and endlessly wearable in heat.",
+        "Longevity is modest by current standards, which is the trade-off for how light it feels. For Indian summers that is arguably a feature rather than a flaw."
+      ],
+      "pros": [
+        "Outstanding in hot and humid weather",
+        "Excellent value, especially in the larger bottle",
+        "Universally inoffensive"
+      ],
+      "cons": [
+        "Modest longevity - needs reapplication",
+        "Smells of its era to some noses",
+        "Not a statement fragrance"
+      ],
+      "bestFor": "Indian summers and daily office wear",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": []
+    },
+    {
+      "slug": "bvlgari-man-in-black-edp",
+      "name": "Man in Black Eau de Parfum",
+      "brand": "Bvlgari",
+      "isSarkar": false,
+      "published": true,
+      "order": 17,
+      "color": "#3a2c2a",
+      "image": "",
+      "tagline": "Rum, leather and tuberose - genuinely unusual",
+      "family": "Amber leather",
+      "size": "100 ml",
+      "concentration": "Eau de Parfum",
+      "origin": "Italy",
+      "notes": {
+        "top": ["Rum", "Spices"],
+        "heart": ["Leather", "Tuberose", "Iris"],
+        "base": ["Tonka bean", "Benzoin", "Guaiac wood"]
+      },
+      "longevity": "8-10 hours",
+      "season": "Cool weather, evenings",
+      "occasions": ["Evening", "Formal", "Winter"],
+      "asin": "",
+      "amazonUrl": "",
+      "price": null,
+      "mrp": null,
+      "priceUpdatedAt": "",
+      "summary": "A boozy rum opening into leather, tuberose and benzoin. One of the few mainstream releases that genuinely smells different from everything else.",
+      "analysis": [
+        "The rum accord in the opening is unusual for a designer release and gives Man in Black an immediate warmth and richness. Tuberose in a men's fragrance is bolder still - it adds a creamy, slightly narcotic floral edge to the leather.",
+        "The result is dark, sweet and distinctly adult. It is the choice if you have worn the obvious options and want something with more personality."
+      ],
+      "pros": [
+        "Genuinely distinctive - very few fragrances smell like it",
+        "Rich, warm and long-lasting",
+        "Excellent in cold weather"
+      ],
+      "cons": [
+        "Heavy and sweet - a poor match for heat",
+        "The tuberose divides opinion",
+        "Too much for daytime office wear"
+      ],
+      "bestFor": "Winter evenings when you want something unusual",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": []
     }
   ]
 }

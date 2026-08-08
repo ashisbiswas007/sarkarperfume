@@ -3,7 +3,7 @@ import { sarkarProducts, otherProducts, getProduct, publishedProducts } from '..
 import { track } from '../analytics.js';
 import { config } from '../config.js';
 import {
-  homePage, productPage, collectionPage, comparePage, buyingGuidePage, notFoundPage,
+  homePage, productPage, sarkarPage, fragrancesPage, comparePage, guidePage, notFoundPage,
 } from '../views/pages.js';
 import {
   affiliateDisclosurePage, disclaimerPage, privacyPage, termsPage, aboutPage,
@@ -20,9 +20,14 @@ publicRouter.get('/', (req, res) => {
   send(res, homePage(sarkarProducts(), otherProducts()));
 });
 
-publicRouter.get('/sarkar-perfumes', (req, res) => {
-  track(req, { type: 'pageview', path: '/sarkar-perfumes' });
-  send(res, collectionPage(sarkarProducts(), otherProducts()));
+publicRouter.get('/sarkar', (req, res) => {
+  track(req, { type: 'pageview', path: '/sarkar' });
+  send(res, sarkarPage(sarkarProducts()));
+});
+
+publicRouter.get('/fragrances', (req, res) => {
+  track(req, { type: 'pageview', path: '/fragrances' });
+  send(res, fragrancesPage(publishedProducts()));
 });
 
 publicRouter.get('/compare', (req, res) => {
@@ -30,10 +35,19 @@ publicRouter.get('/compare', (req, res) => {
   send(res, comparePage(sarkarProducts()));
 });
 
-publicRouter.get('/buying-guide', (req, res) => {
-  track(req, { type: 'pageview', path: '/buying-guide' });
-  send(res, buyingGuidePage(sarkarProducts()));
+publicRouter.get('/guide', (req, res) => {
+  track(req, { type: 'pageview', path: '/guide' });
+  send(res, guidePage(sarkarProducts()));
 });
+
+// Earlier URLs from the first build. Kept so any link already shared still works.
+const REDIRECTS = {
+  '/sarkar-perfumes': '/sarkar',
+  '/buying-guide': '/guide',
+};
+for (const [from, to] of Object.entries(REDIRECTS)) {
+  publicRouter.get(from, (req, res) => res.redirect(301, to));
+}
 
 publicRouter.get('/perfume/:slug', (req, res, next) => {
   const product = getProduct(req.params.slug);
@@ -41,8 +55,16 @@ publicRouter.get('/perfume/:slug', (req, res, next) => {
 
   track(req, { type: 'pageview', path: `/perfume/${product.slug}`, slug: product.slug });
 
-  const siblings = product.isSarkar ? sarkarProducts() : publishedProducts();
-  send(res, productPage(product, siblings));
+  // Suggest siblings from the same group, falling back to the wider catalogue.
+  const pool = product.isSarkar ? sarkarProducts() : otherProducts();
+  const related = pool.filter((p) => p.slug !== product.slug);
+  const filled = related.length >= 4
+    ? related
+    : [...related, ...publishedProducts().filter(
+        (p) => p.slug !== product.slug && !related.some((r) => r.slug === p.slug)
+      )];
+
+  send(res, productPage(product, filled));
 });
 
 const LEGAL = {
@@ -63,10 +85,9 @@ for (const [path, render] of Object.entries(LEGAL)) {
 /**
  * Affiliate click beacon.
  *
- * The buy button links straight to Amazon - this endpoint only records that a
- * click happened. It never redirects, so the destination is never cloaked,
- * which keeps us on the right side of the Operating Agreement's rule against
- * obscuring where a link goes.
+ * Buy buttons link straight to Amazon - this only records that a click
+ * happened. It never redirects, so the destination is never cloaked, which
+ * keeps us on the right side of the rule against obscuring where a link goes.
  */
 publicRouter.post('/api/click', express.json({ limit: '1kb' }), (req, res) => {
   const slug = String(req.body?.slug || '').slice(0, 80);
@@ -84,9 +105,10 @@ publicRouter.get('/sitemap.xml', (req, res) => {
 
   const staticPages = [
     ['/', '1.0', 'daily'],
-    ['/sarkar-perfumes', '0.9', 'weekly'],
-    ['/compare', '0.9', 'weekly'],
-    ['/buying-guide', '0.7', 'monthly'],
+    ['/sarkar', '0.9', 'weekly'],
+    ['/fragrances', '0.9', 'weekly'],
+    ['/compare', '0.8', 'weekly'],
+    ['/guide', '0.7', 'monthly'],
     ['/about', '0.4', 'yearly'],
     ['/affiliate-disclosure', '0.3', 'yearly'],
     ['/disclaimer', '0.3', 'yearly'],
@@ -107,9 +129,7 @@ publicRouter.get('/sitemap.xml', (req, res) => {
     )
     .join('\n');
 
-  res
-    .set('Content-Type', 'application/xml; charset=utf-8')
-    .send(`<?xml version="1.0" encoding="UTF-8"?>
+  res.set('Content-Type', 'application/xml; charset=utf-8').send(`<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls}
 </urlset>`);

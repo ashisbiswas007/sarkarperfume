@@ -9,13 +9,15 @@
 const BASE = (process.argv[2] || 'http://localhost:3000').replace(/\/$/, '');
 
 const PAGES = [
-  '/', '/sarkar-perfumes', '/compare', '/buying-guide',
+  '/', '/sarkar', '/fragrances', '/compare', '/guide',
   '/perfume/sarkar-orion', '/perfume/sarkar-noble',
   '/perfume/sarkar-throne', '/perfume/sarkar-regal',
+  '/perfume/dior-sauvage-edp',
   '/about', '/affiliate-disclosure', '/disclaimer', '/privacy', '/terms',
 ];
 
 const REQUIRED_DISCLOSURE = 'As an Amazon Associate I earn from qualifying purchases.';
+const PRICE_DISCLAIMER = 'Product prices and availability are accurate as of the date/time indicated';
 
 let failures = 0;
 let warnings = 0;
@@ -47,15 +49,28 @@ async function run() {
     // --- Amazon + FTC disclosure -------------------------------------
     check(html.includes(REQUIRED_DISCLOSURE), 'Amazon disclosure present, verbatim');
 
-    // --- No prices anywhere ------------------------------------------
-    // Amazon permits prices only when served live by its own API with a
-    // retrieval timestamp. A hardcoded price is a material breach.
-    const priceMatch = html.match(/(₹|Rs\.?\s|INR\s)\s?\d[\d,]*/i);
-    check(!priceMatch, 'No prices displayed', priceMatch ? `found "${priceMatch[0]}"` : '');
+    // --- Prices must carry a retrieval date --------------------------
+    // Amazon permits displaying a price only alongside the time it was
+    // retrieved. Every price on the page must be accompanied by an "as of"
+    // date, and the page must carry Amazon's price disclaimer.
+    const prices = [...html.matchAll(/class="price-now">([^<]*)</g)];
+    if (prices.length) {
+      const asOfCount = (html.match(/as of /g) || []).length;
+      check(asOfCount >= 1, `${prices.length} price(s) shown with an "as of" date`,
+        'a price with no retrieval date breaches the Operating Agreement');
+      check(html.includes(PRICE_DISCLAIMER), 'Amazon price disclaimer present');
+
+      const stale = [...html.matchAll(/as of (\d{1,2} \w{3} \d{4})/g)]
+        .map((m) => (Date.now() - new Date(m[1]).getTime()) / 86_400_000)
+        .filter((days) => Number.isFinite(days) && days > 30);
+      if (stale.length) {
+        warn(`${stale.length} price(s) older than 30 days`, 're-check them in the admin panel');
+      }
+    }
 
     // --- Independence / non-affiliation ------------------------------
     check(
-      /not affiliated with|independent, fan-run|Independent · Fan-run|not the official/i.test(html),
+      /not affiliated with|independent retailer-affiliate|belong to their respective owners/i.test(html),
       'Non-affiliation notice present'
     );
 

@@ -84,6 +84,7 @@ const BLANK_PRODUCT = {
   tagline: '', family: '', size: '100 ml', concentration: '', origin: '',
   longevity: '', season: '', summary: '', bestFor: '', asin: '', amazonUrl: '',
   handsOnReview: '', rating: null,
+  price: null, mrp: null, priceUpdatedAt: '', image: '', color: '',
   notes: { top: [], heart: [], base: [] },
   occasions: [], analysis: [], pros: [], cons: [], faq: [],
 };
@@ -142,8 +143,41 @@ function validate(patch) {
   return null;
 }
 
-function bodyToPatch(body) {
+function parseMoney(value) {
+  const text = String(value ?? '').replace(/[₹,\s]/g, '').trim();
+  if (!text) return null;
+  const n = Number(text);
+  if (!Number.isFinite(n) || n <= 0) return null;
+  return Math.round(n);
+}
+
+function today() {
+  return new Date().toISOString().slice(0, 10);
+}
+
+/**
+ * Amazon requires any displayed price to carry the time it was retrieved, so
+ * the date is stamped here rather than typed by hand.
+ *
+ * It re-stamps only when the figure actually changes, or when the editor ticks
+ * "re-checked" - so saving an unrelated text edit six weeks later does not
+ * silently claim a stale price is fresh.
+ */
+function priceDate(newPrice, existing, forceRefresh) {
+  if (newPrice == null) return '';
+  const changed = Number(existing?.price ?? NaN) !== Number(newPrice);
+  if (changed || forceRefresh || !existing?.priceUpdatedAt) return today();
+  return existing.priceUpdatedAt;
+}
+
+function bodyToPatch(body, existing = null) {
+  const price = parseMoney(body.price);
   return {
+    price,
+    mrp: parseMoney(body.mrp),
+    priceUpdatedAt: priceDate(price, existing, body.refreshPrice === 'on'),
+    image: String(body.image || '').trim(),
+    color: String(body.color || '').trim(),
     name: String(body.name || '').trim(),
     brand: String(body.brand || '').trim(),
     tagline: String(body.tagline || '').trim(),
@@ -205,7 +239,7 @@ adminRouter.post('/products/:slug', (req, res, next) => {
   const product = getProduct(req.params.slug);
   if (!product) return next();
 
-  const patch = bodyToPatch(req.body);
+  const patch = bodyToPatch(req.body, product);
   const error = validate(patch);
   if (error) {
     // Re-render with what was submitted so nothing typed is lost.

@@ -1,5 +1,28 @@
-import { esc } from './layout.js';
-import { config, buildAmazonUrl } from '../config.js';
+import { esc, asset } from './layout.js';
+import { config, buildAmazonUrl, formatPrice, displayPrice } from '../config.js';
+
+const STALE_DAYS = 30;
+
+function priceAgeDays(product) {
+  if (!product.priceUpdatedAt) return null;
+  const then = new Date(product.priceUpdatedAt).getTime();
+  if (Number.isNaN(then)) return null;
+  return Math.floor((Date.now() - then) / 86_400_000);
+}
+
+/** Prices go stale fast on Amazon. Surface that rather than letting it rot quietly. */
+function priceCell(product) {
+  const shown = displayPrice(product);
+  if (!shown) {
+    return product.price
+      ? `<span class="pill pill-bad">No date</span>`
+      : `<span class="pill">Not set</span>`;
+  }
+  const age = priceAgeDays(product);
+  const stale = age != null && age > STALE_DAYS;
+  return `<strong>${esc(formatPrice(product.price))}</strong>
+    <span class="tinylink${stale ? ' warn' : ''}">${stale ? `checked ${age}d ago — re-check` : `checked ${esc(shown.asOf)}`}</span>`;
+}
 
 function shell({ title, body, active = '' }) {
   const nav = [
@@ -20,7 +43,7 @@ function shell({ title, body, active = '' }) {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>${esc(title)} — Admin</title>
-<link rel="stylesheet" href="/css/admin.css">
+<link rel="stylesheet" href="${asset('/css/admin.css')}">
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 </head>
 <body>
@@ -47,7 +70,7 @@ export function loginPage(error = '') {
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Admin login</title>
-<link rel="stylesheet" href="/css/admin.css">
+<link rel="stylesheet" href="${asset('/css/admin.css')}">
 </head>
 <body class="login-body">
 <form class="loginbox" method="post" action="/admin/login">
@@ -270,12 +293,17 @@ export function productsPage(products, flash = '') {
           <span class="slug">/perfume/${esc(p.slug)}</span>
         </th>
         <td>${p.published ? '<span class="pill pill-ok">Published</span>' : '<span class="pill">Draft</span>'}</td>
-        <td>${p.isSarkar ? 'Sarkar' : esc(p.brand)}</td>
+        <td>${priceCell(p)}</td>
         <td>${linkCell}</td>
         <td class="num">${p.order ?? '—'}</td>
       </tr>`;
     })
     .join('');
+
+  const stalePrices = products.filter((p) => {
+    const age = priceAgeDays(p);
+    return p.published && p.price && age != null && age > STALE_DAYS;
+  });
 
   const body = `
   <div class="ahead">
@@ -291,9 +319,20 @@ export function productsPage(products, flash = '') {
     never forget it.
   </div>
 
+  ${
+    stalePrices.length
+      ? `<div class="notice notice-warn">
+           <strong>${stalePrices.length} price${stalePrices.length > 1 ? 's are' : ' is'} over ${STALE_DAYS} days old.</strong>
+           Amazon prices move constantly, and a stale figure both misleads shoppers and puts your
+           Associates account at risk. Re-check:
+           ${stalePrices.map((p) => `<a href="/admin/products/${esc(p.slug)}">${esc(p.name)}</a>`).join(', ')}
+         </div>`
+      : ''
+  }
+
   <section class="panel">
     <table class="datatable">
-      <thead><tr><th>Perfume</th><th>Status</th><th>Brand</th><th>Amazon link</th><th class="num">Order</th></tr></thead>
+      <thead><tr><th>Perfume</th><th>Status</th><th>Price</th><th>Amazon link</th><th class="num">Order</th></tr></thead>
       <tbody>${rows}</tbody>
     </table>
   </section>`;
@@ -361,6 +400,38 @@ export function productEditPage(product, { isNew = false, flash = '', error = ''
         tab, and the destination is never cloaked or redirected — all three are Amazon
         Operating Agreement and Google requirements.
       </p>
+    </section>
+
+    <section class="panel panel-accent">
+      <h2>Price</h2>
+      <div class="notice">
+        <strong>Amazon requires a displayed price to show when it was checked.</strong>
+        The date is stamped automatically when you change the figure, and shown on the site as
+        "as of &lt;date&gt;". A price with no date is not displayed at all — the page falls back
+        to "Check price on Amazon", which is always safe. Type the price from the live Amazon
+        listing, not from the brand's own website.
+        ${
+          product.priceUpdatedAt
+            ? `<br><br>Current price last checked: <strong>${esc(product.priceUpdatedAt)}</strong>.`
+            : ''
+        }
+      </div>
+      ${input('price', 'Selling price on Amazon (₹)', product.price == null ? '' : String(product.price), 'Leave blank to show "Check price on Amazon" instead.', 'number')}
+      ${input('mrp', 'MRP / list price (₹)', product.mrp == null ? '' : String(product.mrp), 'Optional. If higher than the selling price, the site shows the discount percentage.', 'number')}
+      <div class="field field-row">
+        <label><input type="checkbox" name="refreshPrice"> I re-checked this price on Amazon just now</label>
+      </div>
+      <p class="hint">Tick that only if you actually looked. It re-stamps the date even when the
+      figure has not changed.</p>
+    </section>
+
+    <section class="panel">
+      <h2>Image</h2>
+      ${input('image', 'Image path or URL', product.image || '', 'Optional. Leave blank and the site generates bottle artwork from the colour below. Put your own photos in <code>public/img/products/</code> and reference them as <code>/img/products/name.jpg</code>.')}
+      ${input('color', 'Bottle colour', product.color || '', 'Hex code, e.g. <code>#c9a227</code>. Used for the generated artwork — pick something that suits the scent.')}
+      <p class="hint"><strong>Do not use the brand’s own product photos.</strong> Those are
+      copyrighted, and that is a separate issue from being allowed to name the brand. Use your own
+      photographs, or leave this blank.</p>
     </section>
 
     <section class="panel">

@@ -1,6 +1,26 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { config } from '../config.js';
 
-/** Escape untrusted text for HTML interpolation. */
+const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'public');
+
+/**
+ * Append a content version to static asset URLs, taken from the file's mtime.
+ *
+ * This is what lets us serve CSS and JS with a long cache lifetime in
+ * production while still having an edit appear immediately - the URL changes,
+ * so the browser cannot serve a stale copy.
+ */
+export function asset(urlPath) {
+  try {
+    const stat = fs.statSync(path.join(PUBLIC_DIR, urlPath));
+    return `${urlPath}?v=${Math.floor(stat.mtimeMs).toString(36)}`;
+  } catch {
+    return urlPath;
+  }
+}
+
 export function esc(value) {
   return String(value ?? '')
     .replace(/&/g, '&amp;')
@@ -17,32 +37,11 @@ export function jsonLd(data) {
 }
 
 const NAV = [
-  { href: '/', label: 'Home' },
-  { href: '/sarkar-perfumes', label: 'All Sarkar Perfumes' },
-  { href: '/compare', label: 'Compare' },
-  { href: '/buying-guide', label: 'Buying Guide' },
-  { href: '/about', label: 'About' },
+  { href: '/', label: 'Shop' },
+  { href: '/sarkar', label: 'Sarkar' },
+  { href: '/fragrances', label: 'All Fragrances' },
+  { href: '/guide', label: 'Guide' },
 ];
-
-/**
- * The Amazon Associates disclosure.
- *
- * The FTC requires this to be "clear and conspicuous" and placed where a
- * reader will see it BEFORE they click an affiliate link - not buried in a
- * footer. So it renders sitewide at the top of every page, and again
- * immediately above every Buy button.
- */
-function disclosureBar() {
-  return `
-  <div class="disclosure-bar" role="note">
-    <div class="wrap">
-      <strong>Affiliate disclosure:</strong> ${esc(config.amazonDisclosure)}
-      We earn a commission on qualifying purchases made through links on this page,
-      at no extra cost to you.
-      <a href="/affiliate-disclosure">Full disclosure</a>
-    </div>
-  </div>`;
-}
 
 function header(current) {
   const links = NAV.map(
@@ -54,10 +53,10 @@ function header(current) {
   <header class="site-header">
     <div class="wrap header-inner">
       <a class="brand" href="/">
-        <span class="brand-mark">SP</span>
+        <span class="brand-mark">S</span>
         <span class="brand-text">
-          <span class="brand-name">Sarkar Perfume Review</span>
-          <span class="brand-sub">Independent · Fan-run · Not the official store</span>
+          <span class="brand-name">Sarkar Perfumes</span>
+          <span class="brand-sub">${esc(config.tagline)}</span>
         </span>
       </a>
       <button class="nav-toggle" aria-label="Menu" aria-expanded="false">☰</button>
@@ -66,75 +65,59 @@ function header(current) {
   </header>`;
 }
 
+/**
+ * Compact footer. The Amazon disclosure is required verbatim and the price
+ * disclaimer is required wherever prices appear, but both are kept to a few
+ * lines here rather than filling the page - the per-button labels are what
+ * carry the FTC "clear and conspicuous" requirement, because they sit right
+ * next to the link a visitor is about to click.
+ */
 function footer() {
   const year = new Date().getFullYear();
   return `
   <footer class="site-footer">
     <div class="wrap">
       <div class="footer-grid">
-        <div>
-          <h3>${esc(config.siteName)}</h3>
-          <p class="muted">
-            An independent review site covering Sarkar — the fragrance brand founded by
-            Bhuvan Bam, Neel Gogia, Rohit Raj and Jag Chima — and other perfumes worth
-            knowing about in the same price bracket.
-          </p>
-          <p class="muted">Written by ${esc(config.owner.name)}, ${esc(config.owner.role)}.</p>
+        <div class="footer-brand">
+          <span class="brand-mark">S</span>
+          <div>
+            <strong>Sarkar Perfumes</strong>
+            <p>Premium fragrances, hand-picked by ${esc(config.owner.name)}.
+            Every product ships from Amazon.</p>
+          </div>
         </div>
         <div>
-          <h3>Reviews</h3>
+          <h3>Shop</h3>
           <ul class="plain">
-            <li><a href="/perfume/sarkar-orion">Sarkar Orion review</a></li>
-            <li><a href="/perfume/sarkar-noble">Sarkar Noble review</a></li>
-            <li><a href="/perfume/sarkar-throne">Sarkar Throne review</a></li>
-            <li><a href="/perfume/sarkar-regal">Sarkar Regal review</a></li>
-            <li><a href="/compare">Compare all four</a></li>
+            <li><a href="/sarkar">Sarkar collection</a></li>
+            <li><a href="/fragrances">All fragrances</a></li>
+            <li><a href="/compare">Compare Sarkar</a></li>
+            <li><a href="/guide">Buying guide</a></li>
           </ul>
         </div>
         <div>
-          <h3>Legal</h3>
+          <h3>Info</h3>
           <ul class="plain">
+            <li><a href="/about">About</a></li>
             <li><a href="/affiliate-disclosure">Affiliate disclosure</a></li>
-            <li><a href="/disclaimer">Disclaimer &amp; trademarks</a></li>
-            <li><a href="/privacy">Privacy policy</a></li>
-            <li><a href="/terms">Terms of use</a></li>
-            <li><a href="/about">About &amp; contact</a></li>
+            <li><a href="/privacy">Privacy</a></li>
+            <li><a href="/terms">Terms</a></li>
+            <li><a href="/disclaimer">Disclaimer</a></li>
           </ul>
         </div>
       </div>
 
-      <div class="legal-block">
-        <p><strong>Affiliate disclosure.</strong> ${esc(config.amazonDisclosure)}
-        This site participates in the Amazon Associates Program, an affiliate advertising
-        programme designed to provide a means for sites to earn advertising fees by
-        advertising and linking to Amazon. Commissions cost you nothing extra.</p>
-
-        <p><strong>Not the official store.</strong> ${esc(config.independenceNotice)}</p>
-
-        <p><strong>Prices.</strong> We deliberately do not publish prices. Amazon pricing
-        changes constantly, and the price and availability shown on Amazon at the time of
-        your purchase is the one that applies.</p>
-
-        <p><strong>Trademarks.</strong> Sarkar and all product names, brand names and
-        trademarks referenced on this site are the property of their respective owners.
-        They are used here purely to identify and editorially review the products
-        concerned. No affiliation or endorsement is claimed or implied.</p>
+      <div class="legal-strip">
+        <p><strong>${esc(config.amazonDisclosure)}</strong>
+        ${esc(config.independenceNotice)}</p>
+        <p>${esc(config.priceDisclaimer)}</p>
       </div>
 
-      <p class="copyright">© ${year} ${esc(config.domain)} · Built and written by ${esc(config.owner.name)}</p>
+      <p class="copyright">© ${year} ${esc(config.domain)}</p>
     </div>
   </footer>`;
 }
 
-/**
- * @param {object} opts
- * @param {string} opts.title      <title> - keep under ~60 chars
- * @param {string} opts.description meta description - keep under ~155 chars
- * @param {string} opts.canonical  path, e.g. "/perfume/sarkar-orion"
- * @param {string} opts.body       page HTML
- * @param {object[]} [opts.schemas] JSON-LD objects
- * @param {string} [opts.ogType]
- */
 export function layout({ title, description, canonical, body, schemas = [], ogType = 'website' }) {
   const url = config.siteUrl + canonical;
   const ogImage = `${config.siteUrl}/img/og-sarkar-perfume.svg`;
@@ -164,15 +147,14 @@ export function layout({ title, description, canonical, body, schemas = [], ogTy
 <meta name="twitter:image" content="${esc(ogImage)}">
 
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
-<link rel="stylesheet" href="/css/site.css">
+<link rel="stylesheet" href="${asset('/css/site.css')}">
 ${schemas.map(jsonLd).join('\n')}
 </head>
 <body>
-${disclosureBar()}
 ${header(canonical)}
 <main id="main">${body}</main>
 ${footer()}
-<script src="/js/site.js" defer></script>
+<script src="${asset('/js/site.js')}" defer></script>
 </body>
 </html>`;
 }

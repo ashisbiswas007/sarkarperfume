@@ -1,10 +1,15 @@
 # sarkarperfume.com
 
-An independent, fan-run review site for **Sarkar** — the fragrance brand founded by Bhuvan Bam,
-Neel Gogia, Rohit Raj and Jag Chima — monetised entirely through the **Amazon Associates
-Program**.
+**Sarkar Perfumes** — an independent fragrance storefront run by Abhijit Sarkar, monetised
+through the **Amazon Associates Program**.
 
-It is a review publication, not a shop. Nothing is sold here; every buy button goes to Amazon.
+It looks and behaves like a shop: a catalogue with product images, prices and Buy on Amazon
+buttons. It is not a shop in the legal sense — nothing is sold here, every purchase completes
+on Amazon, and that is stated where it matters.
+
+The site is named after its founder. It lists the fragrance brand *Sarkar* (founded by Bhuvan
+Bam and partners) among many others, but has no connection to it. That distinction is made
+explicitly on `/about` and `/disclaimer`.
 
 ---
 
@@ -20,10 +25,10 @@ Copy `.env.example` to `.env` and fill it in, then:
 npm start
 ```
 
-- Site → http://localhost:3000
+- Shop → http://localhost:3000
 - Admin → http://localhost:3000/admin
 
-Before every deploy, run the compliance check:
+Before every deploy:
 
 ```bash
 npm run check
@@ -31,149 +36,139 @@ npm run check
 
 ---
 
-## What's in it
+## Routes
 
 | Route | Purpose |
 |---|---|
-| `/` | Homepage, built to rank for **"sarkar perfume"** |
-| `/sarkar-perfumes` | The full collection |
-| `/perfume/:slug` | Individual review — the pages that earn |
+| `/` | Catalogue homepage — Sarkar range first, then everything else |
+| `/sarkar` | The Sarkar collection |
+| `/fragrances` | Full catalogue |
+| `/perfume/:slug` | Product page — image, price, buy button, details |
 | `/compare` | Orion vs Noble vs Throne vs Regal |
-| `/buying-guide` | Top-of-funnel content targeting how-to searches |
+| `/guide` | Buying guide (top-of-funnel search traffic) |
 | `/about` `/affiliate-disclosure` `/disclaimer` `/privacy` `/terms` | Legal + trust |
-| `/admin` | Affiliate links, product content, analytics |
-| `/sitemap.xml` `/robots.txt` | Generated automatically from live data |
+| `/admin` | Links, prices, content, analytics |
+| `/sitemap.xml` `/robots.txt` | Generated from live data |
 
-**Stack:** Node + Express, server-rendered HTML, JSON flat file for data. One dependency
-(`express`). No database, no build step, no client framework, no external requests at all.
+**Stack:** Node + Express, server-rendered HTML, JSON flat file. One dependency (`express`).
+No database, no build step, no client framework, no external requests.
+
+---
+
+## Product images
+
+There are no photographs in this repo, and that is deliberate: **using a brand's own product
+photography is copyright infringement**, and that is a separate issue from being allowed to name
+the brand.
+
+Instead every product gets generated SVG bottle artwork built from its `color` field, so the
+catalogue looks like a shop immediately and any product you add later automatically has an
+image. Set a hex colour in the admin panel to change it.
+
+To use real photos: put your own shots in `public/img/products/` and set the product's **Image**
+field to `/img/products/whatever.jpg`. Your own photographs, or images you are licensed to use —
+Amazon's Product Advertising API is the compliant source for listing images if you get access.
+
+---
+
+## Prices
+
+Prices are shown, with a caveat built into the system.
+
+Amazon's Operating Agreement permits displaying a price only alongside **the time it was
+retrieved**. So a price here is only rendered when it has both a figure and a date, and the site
+prints "as of 8 Aug 2026" beneath it plus Amazon's required disclaimer in the footer.
+
+- The date is stamped automatically when you change a price in the admin.
+- Saving unrelated edits later does **not** re-stamp it — there is an explicit
+  "I re-checked this price" tick for that, so the date never lies.
+- A price with no date is not displayed at all; the page falls back to "Check price on Amazon",
+  which is always safe.
+- The admin flags any price older than 30 days, and `npm run check` warns about them too.
+
+> **The four Sarkar prices are seeded from the brand's launch pricing, not from Amazon.**
+> Verify each against the live Amazon listing and re-save before you launch. Every other
+> product ships with no price, so it shows "Check price on Amazon" until you set one.
 
 ---
 
 ## The admin panel
 
-Log in with `ADMIN_PASSWORD` from your `.env`.
+Log in with `ADMIN_PASSWORD` from `.env`.
 
-**Products & links** — the important screen. For each perfume, paste either:
+**Products & links.** For each product paste an **ASIN** (the 10-character code after `/dp/` in
+an Amazon URL) or a **full Amazon URL**. Your Associates tag is appended at render time, so you
+cannot forget it and can change tags globally by editing one line in `.env`. Non-Amazon URLs and
+malformed ASINs are rejected on save. You can also set price, MRP, image, colour and all the
+product copy, and add new products.
 
-- an **ASIN** (the 10-character code after `/dp/` in an Amazon URL), or
-- a **full Amazon URL**
+**Analytics.** Page views, unique visitors, affiliate clicks and click-through rate per product.
+Self-hosted, no cookies, no third parties. The per-product CTR column is the one to watch — it
+tells you which product page actually converts.
 
-Your Associates tag is appended automatically at render time, so you can never forget it, and
-you can change tags globally by editing one line in `.env`. Non-Amazon URLs and malformed ASINs
-are rejected on save.
+> Clicks are not sales. Real earnings live in your Amazon Associates dashboard.
 
-You can also edit every part of a review — notes, analysis, pros and cons, FAQ — and add new
-perfumes from other brands.
-
-**Analytics** — page views, unique visitors, affiliate clicks, and click-through rate per
-product. Self-hosted, no cookies, no Google Analytics, no third parties. The per-product CTR
-table is the one to watch: it tells you which review actually converts.
-
-> Clicks are not sales. Real earnings live in your Amazon Associates dashboard — this only
-> measures what happens before someone leaves the site.
-
-**Compliance checklist** — what the code already handles and what remains your responsibility.
+**Compliance checklist.** What the code handles, and what is on you.
 
 ---
 
-## Compliance decisions baked into the code
+## Compliance, and where it lives in the code
 
-These are not cosmetic. Getting them wrong is how Associates accounts get closed.
+Getting these wrong is how Associates accounts get closed.
 
-### No prices. Anywhere.
+| Rule | Where it is enforced |
+|---|---|
+| Disclosure verbatim on every page | `views/layout.js` footer + `components.js` per-button label |
+| Price requires a retrieval date | `config.js` `displayPrice()` — no date, no price |
+| Price disclaimer wherever prices show | `views/layout.js` footer |
+| `rel="sponsored nofollow noopener"` | `components.js` `buyButton()` — the only path to Amazon |
+| No cloaking | Direct Amazon href; click tracking via `sendBeacon` in `public/js/site.js` |
+| Amazon links only | `config.js` `isAmazonUrl()`, checked at save and at render |
+| Product links only, never search results | `config.js` `buildAmazonUrl()` |
+| No fabricated ratings | `seo.js` — no `reviewRating` unless an editor recorded one |
+| Non-affiliation stated | Footer on every page, full notice on `/disclaimer` |
 
-There is deliberately **no price field** in the data model.
+The per-button `Ad · Affiliate link` label is what carries the FTC's "clear and conspicuous"
+requirement — adjacency to the link matters more than length, which is why the disclosure is
+short and next to the button rather than a banner across the top.
 
-The Associates Operating Agreement permits displaying prices only when they come from Amazon's
-own API with a retrieval timestamp attached. A hardcoded or scraped price is a material breach —
-and one of the most common reasons accounts are terminated. Every buy button says *"Check price
-on Amazon"* instead.
-
-`npm run check` fails the build if a rupee figure appears anywhere on the site, including in
-editorial copy.
-
-### Disclosure in three places
-
-*"As an Amazon Associate I earn from qualifying purchases."* appears in a bar at the top of
-every page, immediately above every buy button, and in the footer. The FTC requires the
-disclosure to be where a reader sees it **before** clicking — a footer alone is not compliant.
-There is also an `Ad` label on every buy box, per ASCI's influencer advertising guidelines.
-
-### No cloaking
-
-Links point straight at the real Amazon URL with `rel="sponsored nofollow noopener"` and
-`target="_blank"`. There is no `/go/` redirect, because Amazon forbids obscuring where a link
-goes. Click tracking uses `navigator.sendBeacon`, which records the click without touching the
-destination — hover any button and you see the real amazon.in address.
-
-### No fake reviews
-
-Every review states at the top whether it is a composition analysis or a hands-on wear test.
-Ratings stay empty (`null`) and no `reviewRating` is emitted into structured data until you
-record a real score in the admin panel.
-
-This matters legally, not just ethically: since 2024 the FTC's Rule on Consumer Reviews and
-Testimonials makes fabricated reviews an unfair or deceptive practice with civil penalties, and
-Google treats invented review markup as spam.
-
-### Independence, stated everywhere
-
-Every page carries a non-affiliation notice, and `/disclaimer` has a full trademark
-attribution. This site uses another company's brand name — that is defensible as nominative
-fair use for genuine editorial review, but **only while the disclaimers stay prominent and the
-content stays genuinely editorial.** Do not remove them to make pages look tidier. See
-`/admin/help` for the honest version of this risk.
-
-### Privacy
-
-No cookies on the public site, no third-party scripts, no IP addresses written to disk.
-Visitors are counted via a salted SHA-256 hash that includes the current date, so the
-identifier rotates every 24 hours and cannot track anyone over time. That is why there is no
-cookie banner — there is nothing to consent to.
+`npm run check` crawls every page and verifies all of the above.
 
 ---
 
-## SEO approach
+## SEO
 
-**Primary target:** `sarkar perfume` / `sarkar perfumes`
-**Secondary:** `bhuvan bam perfume`, `sarkar orion/noble/throne/regal review`,
-`sarkar perfume price`, `which sarkar perfume is best`, `sarkar throne vs regal`
+**Primary:** `sarkar perfume`, `sarkar perfumes`, `buy sarkar perfume`
+**Secondary:** `bhuvan bam perfume`, `sarkar orion/noble/throne/regal`, `sarkar perfume price`,
+`which sarkar perfume is best`, `sarkar throne vs regal`
 
-Implemented:
-
-- Server-rendered HTML — no JavaScript needed to read any content
-- One `<h1>` per page, keyword-led titles under 60 characters, descriptions under 155
-- JSON-LD: `WebSite`, `Organization`, `Review`, `FAQPage`, `BreadcrumbList`, `ItemList`, `Article`
-- FAQ blocks written as direct answers to real search queries — these win featured snippets
-- An answer box near the top of the homepage for the "which one should I buy" query
-- Dense internal linking between every review, the comparison page and the guide
-- `sitemap.xml` and `robots.txt` generated from live data
-- Zero external requests: no web fonts, no CDN, no trackers. Fast by construction.
-- Named author with a real About page — Google's experience and trust signals reward this
-
-**What will actually move the needle:** getting the four ASINs in, then adding genuine hands-on
-notes once you have worn the fragrances. Every competitor for this keyword is rewriting the same
-press release. First-hand experience is the only durable advantage, and it is exactly what
-Google's helpful-content system is built to reward.
+- Server-rendered HTML — no JavaScript needed to read anything
+- One `<h1>` per page, keyword-led titles under 60 chars, descriptions under 155
+- JSON-LD: `Product` with `Offer` (price + Amazon as seller, only when a dated price exists),
+  `WebSite`, `Organization`, `FAQPage`, `BreadcrumbList`, `ItemList`, `Article`
+- FAQ blocks written as direct answers to real queries — these win featured snippets
+- Dense internal linking between products, the comparison page and the guide
+- Static assets are content-versioned (`?v=`), so they cache hard without going stale
+- Zero external requests: no web fonts, no CDN, no trackers
 
 ---
 
 ## Before you go live
 
-- [ ] Set a real `ADMIN_PASSWORD` and a long random `SESSION_SECRET` in `.env`
-- [ ] Set `AMAZON_ASSOCIATE_TAG` to your actual Associates tag — **must** match the marketplace
+- [ ] Real `ADMIN_PASSWORD` and a long random `SESSION_SECRET` in `.env`
+- [ ] `AMAZON_ASSOCIATE_TAG` set to your actual tag — it **must** match the marketplace
       (an `amazon.in` tag earns nothing on `amazon.com`)
-- [ ] Set `SITE_URL=https://sarkarperfume.com` so canonicals and the sitemap are correct
-- [ ] Add the ASINs for Noble, Throne and Regal in `/admin/products`
-      (Orion is pre-filled: `B0GSZN5SSZ` — verify it before launch)
+- [ ] `SITE_URL=https://sarkarperfume.com` so canonicals and the sitemap are right
+- [ ] `NODE_ENV=production` so static assets cache properly
+- [ ] **Add ASINs** for every product — 9 of 12 currently show "Coming soon"
+- [ ] **Verify every price** against its live Amazon listing and re-save
+- [ ] Check the note pyramids on the eight non-Sarkar products against their listings —
+      they are from public reference sources, not from the manufacturers directly
 - [ ] Replace `public/img/og-sarkar-perfume.svg` with a **1200×630 PNG or JPG** —
       WhatsApp, Facebook and X do not render SVG social previews
-- [ ] Add your own product photography. Do not copy the brand's images — that is
-      copyright infringement, and it is a separate issue from trademark fair use
 - [ ] Run `npm run check` against the live domain
 - [ ] Submit `sitemap.xml` in Google Search Console
-- [ ] Have a lawyer read `/privacy`, `/terms` and `/disclaimer`. They are written to match how
-      this site actually behaves, but they are not legal advice
+- [ ] Have a lawyer read `/privacy`, `/terms` and `/disclaimer`
 
 ### Amazon programme rules that are on you, not the code
 
@@ -187,18 +182,16 @@ Google's helpful-content system is built to reward.
 ## Deploying
 
 Any Node host works — Render, Railway, Fly.io, a VPS. Set the `.env` values as environment
-variables, run `npm start`, and point `sarkarperfume.com` at it.
+variables, run `npm start`, point the domain at it.
 
-Two things to know:
-
-1. **Persistent disk.** `data/products.json` and `data/events.ndjson` are written at runtime. On
-   a platform with an ephemeral filesystem, mount a volume at `data/` or your edits and
-   analytics will vanish on redeploy.
+1. **Persistent disk.** `data/products.json` and `data/events.ndjson` are written at runtime.
+   On a platform with an ephemeral filesystem, mount a volume at `data/` or your edits and
+   analytics vanish on redeploy.
 2. **HTTPS.** Put it behind a proxy that terminates TLS. `trust proxy` is already enabled so
-   visitor IPs resolve correctly for analytics.
+   visitor IPs resolve correctly.
 
-GitHub Pages will not work as-is — it serves static files only, and the admin panel and
-analytics both need a running server.
+GitHub Pages will not work — it serves static files only, and the admin and analytics need a
+running server.
 
 ---
 
@@ -207,22 +200,23 @@ analytics both need a running server.
 ```
 server.js              Express app, security headers, .env loading
 src/
-  config.js            Site config + Amazon URL builder (tag injection, host validation)
+  config.js            Config, Amazon URL builder, price formatting/gating
   store.js             products.json read/write, atomic, mtime-cached
   analytics.js         Event capture + dashboard aggregation
   auth.js              Signed-cookie admin sessions
   seo.js               JSON-LD builders
   routes/
-    public.js          Public pages, sitemap, robots, click beacon
-    admin.js           Admin CRUD + validation
+    public.js          Shop pages, sitemap, robots, click beacon
+    admin.js           Admin CRUD, validation, price stamping
   views/
-    layout.js          Shell, meta tags, disclosure bar, footer
-    components.js      Buy box, notes, cards, FAQ  ← compliance lives here
-    pages.js           Home, review, collection, compare, guide
+    layout.js          Shell, meta tags, footer, asset versioning
+    components.js      Buy button, price block, cards  ← compliance lives here
+    bottle.js          Generated product artwork + Amazon mark
+    pages.js           Home, product, listings, compare, guide
     legal.js           Disclosure, disclaimer, privacy, terms, about
     admin.js           Admin UI
 data/
-  products.json        Content source of truth (committed)
+  products.json        Catalogue source of truth (committed)
   events.ndjson        Analytics (gitignored)
 public/                CSS, JS, images
 scripts/check.js       Pre-deploy compliance check

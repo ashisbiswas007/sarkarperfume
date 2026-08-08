@@ -1,16 +1,19 @@
 // Structured data builders.
 //
-// One rule enforced throughout: we never emit a rating we did not actually
-// give. Google treats fabricated review markup as spam, and since April 2024
-// the FTC treats fake reviews as an unfair or deceptive practice with civil
-// penalties attached. `reviewRating` only appears once an editor has recorded
-// a real score in the admin panel.
+// Two honesty rules enforced here:
 //
-// We also never emit `offers.price`. Amazon's Operating Agreement forbids
-// publishing prices outside its own live API, so there is no compliant price
-// to put in the markup.
+//  1. `offers` is emitted only when a product has both a price and the date it
+//     was checked. Google requires price data in Product markup to match what
+//     the user sees, and Amazon requires any displayed price to carry its
+//     retrieval time - so no date means no price, in the markup as on the page.
+//     The offer names Amazon as the seller, because that is who sells it.
+//
+//  2. No rating is emitted unless an editor recorded a real one. Fabricated
+//     review markup is treated as spam by Google, and since 2024 the FTC's
+//     Rule on Consumer Reviews makes fake reviews an unfair or deceptive
+//     practice with civil penalties attached.
 
-import { config } from './config.js';
+import { config, buildAmazonUrl, displayPrice } from './config.js';
 
 const author = {
   '@type': 'Person',
@@ -23,10 +26,7 @@ const publisher = {
   '@type': 'Organization',
   name: config.siteName,
   url: config.siteUrl,
-  logo: {
-    '@type': 'ImageObject',
-    url: `${config.siteUrl}/img/favicon.svg`,
-  },
+  logo: { '@type': 'ImageObject', url: `${config.siteUrl}/img/favicon.svg` },
 };
 
 export function websiteSchema() {
@@ -34,7 +34,6 @@ export function websiteSchema() {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: config.siteName,
-    alternateName: 'Sarkar Perfume',
     url: config.siteUrl,
     publisher,
     inLanguage: 'en-IN',
@@ -49,8 +48,6 @@ export function organizationSchema() {
     url: config.siteUrl,
     founder: author,
     description: config.independenceNotice,
-    disambiguatingDescription:
-      'Independent review publication. Not affiliated with the Sarkar fragrance brand.',
   };
 }
 
@@ -80,34 +77,43 @@ export function faqSchema(faq) {
   };
 }
 
-export function productReviewSchema(product) {
-  const reviewBody = [product.summary, ...(product.analysis || [])].join(' ');
-
+export function productSchema(product) {
   const schema = {
     '@context': 'https://schema.org',
-    '@type': 'Review',
+    '@type': 'Product',
+    name: `${product.brand} ${product.name}`,
     url: `${config.siteUrl}/perfume/${product.slug}`,
-    name: `${product.brand} ${product.name} review`,
-    reviewBody,
-    author,
-    publisher,
-    datePublished: '2026-08-08',
-    itemReviewed: {
-      '@type': 'Product',
-      name: `${product.brand} ${product.name}`,
-      brand: { '@type': 'Brand', name: product.brand },
-      category: 'Perfume',
-      description: product.summary,
-      ...(product.size ? { size: product.size } : {}),
-    },
+    brand: { '@type': 'Brand', name: product.brand },
+    category: 'Perfume',
+    description: product.summary || product.tagline,
+    ...(product.size ? { size: product.size } : {}),
+    ...(product.image ? { image: config.siteUrl + product.image } : {}),
   };
 
+  const shown = displayPrice(product);
+  const amazonUrl = buildAmazonUrl(product);
+
+  if (shown && amazonUrl) {
+    schema.offers = {
+      '@type': 'Offer',
+      url: amazonUrl,
+      priceCurrency: 'INR',
+      price: Number(product.price),
+      availability: 'https://schema.org/InStock',
+      seller: { '@type': 'Organization', name: 'Amazon' },
+    };
+  }
+
   if (typeof product.rating === 'number') {
-    schema.reviewRating = {
-      '@type': 'Rating',
-      ratingValue: product.rating,
-      bestRating: 5,
-      worstRating: 1,
+    schema.review = {
+      '@type': 'Review',
+      author,
+      reviewRating: {
+        '@type': 'Rating',
+        ratingValue: product.rating,
+        bestRating: 5,
+        worstRating: 1,
+      },
     };
   }
 

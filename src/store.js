@@ -75,6 +75,7 @@ const WRITABLE = new Set([
   'size', 'concentration', 'origin', 'longevity', 'season', 'summary',
   'bestFor', 'asin', 'amazonUrl', 'handsOnReview', 'rating',
   'notes', 'occasions', 'analysis', 'pros', 'cons', 'faq',
+  'price', 'mrp', 'priceUpdatedAt', 'image', 'color',
 ]);
 
 export function updateProduct(slug, patch) {

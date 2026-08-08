@@ -44,14 +44,10 @@ app.use((req, res, next) => {
   next();
 });
 
-app.use(
-  express.static(path.join(__dirname, 'public'), {
-    maxAge: '7d',
-    setHeaders: (res, filePath) => {
-      if (filePath.endsWith('.svg')) res.set('Cache-Control', 'public, max-age=604800');
-    },
-  })
-);
+// Long cache in production; none in development, so CSS edits show up on
+// reload instead of being served from the browser cache for a week.
+const isProd = process.env.NODE_ENV === 'production';
+app.use(express.static(path.join(__dirname, 'public'), { maxAge: isProd ? '7d' : 0 }));
 
 app.use('/admin', adminRouter);
 app.use('/', publicRouter);

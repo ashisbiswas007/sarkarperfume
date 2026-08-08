@@ -129,6 +129,7 @@ code { background: #eef0f4; padding: .1rem .35rem; border-radius: 4px; font-size
 .datatable .num { text-align: right; }
 .slug { display: block; font-size: .76rem; color: var(--ink-dim); font-weight: 400; }
 .tinylink { display: block; font-size: .74rem; color: var(--ink-dim); word-break: break-all; }
+.tinylink.warn { color: #b3730d; font-weight: 600; }
 
 .bartable { width: 100%; border-collapse: collapse; font-size: .88rem; }
 .bartable th { text-align: left; font-weight: 400; padding: .35rem .5rem .35rem 0; white-space: nowrap; max-width: 180px; overflow: hidden; text-overflow: ellipsis; }
