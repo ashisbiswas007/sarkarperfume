@@ -9,7 +9,7 @@
 
 import { layout, esc } from './layout.js';
 import { breadcrumbs } from './components.js';
-import { config } from '../config.js';
+import { config, gaEnabled } from '../config.js';
 import { breadcrumbSchema } from '../seo.js';
 
 function legalPage({ title, metaTitle, description, path, body }) {
@@ -204,9 +204,14 @@ export function privacyPage() {
     path: '/privacy',
     body: `
       <div class="callout callout-key">
-        <p><strong>The short version:</strong> we set no cookies, run no third-party trackers,
-        and never sell or share your data. We count anonymous page views and button clicks so we
-        know which products people want. That is all.</p>
+        <p><strong>The short version:</strong> ${
+          gaEnabled
+            ? 'we use Google Analytics, and it only loads if you accept it. Decline and no ' +
+              'cookies are set at all. We never sell or share your data.'
+            : 'we set no cookies, run no third-party trackers, and never sell or share your ' +
+              'data. We count anonymous page views and button clicks so we know which products ' +
+              'people want. That is all.'
+        }</p>
       </div>
 
       <h2>Who is responsible</h2>
@@ -216,13 +221,37 @@ export function privacyPage() {
       </p>
 
       <h2>Cookies</h2>
-      <p>
-        This site sets <strong>no cookies</strong> on visitors' devices. No advertising cookies,
-        no analytics cookies, no social pixels, no Google Analytics. Nothing is written to your
-        browser's local storage either. That is why there is no cookie consent banner — there is
-        nothing to consent to. (One session cookie exists on the private admin login, which only
-        the site owner sees.)
-      </p>
+      ${
+        gaEnabled
+          ? `<p>
+               This site uses <strong>Google Analytics</strong>, which sets cookies to recognise
+               returning visitors and measure which pages are read. It is the only third-party
+               service on the site — no advertising cookies, no social pixels, no remarketing.
+             </p>
+             <p>
+               <strong>It does not load until you accept it.</strong> The first time you visit you
+               are asked, and Google's script is only fetched if you choose Accept. If you decline,
+               nothing is loaded and no cookies are set — your choice is remembered in your
+               browser's local storage, which is not a cookie and is never sent to us or anyone
+               else. The site behaves identically either way.
+             </p>
+             <p>
+               To change your mind, clear this site's data in your browser and you will be asked
+               again. Google's own handling of the data it collects is covered by Google's privacy
+               policy, not ours.
+             </p>
+             <p>
+               Separately, one session cookie exists on the private admin login, which only the
+               site owner ever sees.
+             </p>`
+          : `<p>
+               This site sets <strong>no cookies</strong> on visitors' devices. No advertising
+               cookies, no analytics cookies, no social pixels, no Google Analytics. Nothing is
+               written to your browser's local storage either. That is why there is no cookie
+               consent banner — there is nothing to consent to. (One session cookie exists on the
+               private admin login, which only the site owner sees.)
+             </p>`
+      }
 
       <h2>What we measure</h2>
       <p>For each page view we record: which page, when, the referring website's domain (for
@@ -253,9 +282,18 @@ export function privacyPage() {
 
       <h2>Who we share it with</h2>
       <p>
-        Nobody. Analytics data is never sold, rented, traded or shared. It sits on our own server
+        Our own analytics data is never sold, rented, traded or shared. It sits on our own server
         and is used to decide which products to feature.
       </p>
+      ${
+        gaEnabled
+          ? `<p>
+               If you accepted Google Analytics, the data that service collects goes to Google and
+               is governed by Google's terms, not ours. We can see the reports; we do not sell or
+               pass them to anyone else. Declining means Google receives nothing.
+             </p>`
+          : ''
+      }
 
       <h2>When you click through to Amazon</h2>
       <p>

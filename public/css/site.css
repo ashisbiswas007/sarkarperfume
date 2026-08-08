@@ -351,6 +351,36 @@ h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
 .callout-key { background: rgba(211, 175, 104, .09); border-color: var(--gold-dim); }
 .callout-warn { background: rgba(224, 145, 127, .07); border-color: rgba(224, 145, 127, .35); }
 
+/* --------------------------------------------------- consent bar */
+/* Only ever rendered when Google Analytics is configured. */
+
+.consent-bar {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 60;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 1rem;
+  padding: 1rem clamp(1rem, 4vw, 2rem);
+  background: var(--bg-raise);
+  border-top: 1px solid var(--gold-dim);
+  box-shadow: 0 -8px 30px rgba(0, 0, 0, .5);
+}
+.consent-bar p { margin: 0; font-size: .86rem; color: var(--ink-mid); max-width: 68ch; }
+.consent-actions { display: flex; gap: .6rem; flex: none; }
+.consent-bar button {
+  padding: .55rem 1.3rem; border-radius: 999px; font: inherit;
+  font-size: .88rem; font-weight: 600; cursor: pointer;
+  border: 1px solid var(--line);
+}
+.consent-decline { background: transparent; color: var(--ink-mid); }
+.consent-decline:hover { border-color: var(--ink-dim); color: var(--ink); }
+.consent-accept { background: var(--gold); border-color: var(--gold); color: #211a0c; }
+.consent-accept:hover { background: var(--gold-bright); }
+
+@media (max-width: 600px) {
+  .consent-bar { flex-direction: column; align-items: stretch; }
+  .consent-actions { justify-content: stretch; }
+  .consent-bar button { flex: 1; }
+}
+
 /* --------------------------------------------------------- footer */
 
 .site-footer { border-top: 1px solid var(--line); background: #09080a; padding: 2.5rem 0 1.5rem; margin-top: 2rem; }

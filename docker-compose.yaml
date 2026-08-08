@@ -35,6 +35,14 @@ services:
       # always parses; server.js enforces them at boot.
       - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
       - SESSION_SECRET=${SESSION_SECRET:-}
+      # Search Console / Bing verification. Paste only the content value from
+      # the "HTML tag" method, not the whole tag.
+      - GOOGLE_SITE_VERIFICATION=${GOOGLE_SITE_VERIFICATION:-}
+      - BING_SITE_VERIFICATION=${BING_SITE_VERIFICATION:-}
+      # Google Analytics 4. Empty = cookieless, no third-party requests and no
+      # consent banner. Setting it enables all three, and GA only loads after
+      # a visitor accepts.
+      - GA_MEASUREMENT_ID=${GA_MEASUREMENT_ID:-}
 
     ports:
       - "3000"

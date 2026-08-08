@@ -49,7 +49,29 @@ export const config = {
     cookieName: 'sp_admin',
     sessionHours: 12,
   },
+
+  // Search engine ownership verification. Paste just the content value from
+  // Google Search Console's "HTML tag" method, not the whole tag.
+  // (The "HTML file" method also works: drop the file into public/.)
+  verification: {
+    google: env.GOOGLE_SITE_VERIFICATION || '',
+    bing: env.BING_SITE_VERIFICATION || '',
+  },
+
+  // Google Analytics 4. Leave empty and the site stays completely cookieless
+  // with no third-party requests - which is the default, and why there is no
+  // consent banner unless you switch this on.
+  //
+  // Setting it changes three things automatically: the CSP opens up for
+  // Google's domains, a consent banner appears, and the privacy policy
+  // switches to the wording that describes Google Analytics. GA only loads
+  // after a visitor accepts.
+  ga: {
+    measurementId: (env.GA_MEASUREMENT_ID || '').trim(),
+  },
 };
+
+export const gaEnabled = Boolean(config.ga.measurementId);
 
 /**
  * Build the outbound Amazon URL for a product.

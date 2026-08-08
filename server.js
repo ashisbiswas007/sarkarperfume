@@ -20,7 +20,7 @@ if (fs.existsSync(envPath)) {
   }
 }
 
-const { config } = await import('./src/config.js');
+const { config, gaEnabled } = await import('./src/config.js');
 const { initAnalytics } = await import('./src/analytics.js');
 const { publicRouter, notFoundHandler } = await import('./src/routes/public.js');
 const { adminRouter } = await import('./src/routes/admin.js');
@@ -64,19 +64,30 @@ const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1); // Correct client IPs behind a reverse proxy.
 
+// Google's domains are added to the CSP only when GA is configured, so the
+// default deployment stays locked to same-origin.
+const GA_SCRIPT = 'https://www.googletagmanager.com';
+const GA_CONNECT = 'https://www.google-analytics.com https://*.google-analytics.com https://*.analytics.google.com';
+
+const csp = [
+  "default-src 'self'",
+  `img-src 'self' data: https://m.media-amazon.com https://*.ssl-images-amazon.com${
+    gaEnabled ? ` ${GA_SCRIPT} ${GA_CONNECT}` : ''
+  }`,
+  "style-src 'self'",
+  `script-src 'self'${gaEnabled ? ` ${GA_SCRIPT}` : ''}`,
+  `connect-src 'self'${gaEnabled ? ` ${GA_CONNECT}` : ''}`,
+  "form-action 'self'",
+  "frame-ancestors 'none'",
+  "base-uri 'self'",
+].join('; ');
+
 app.use((req, res, next) => {
   res.set({
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'X-Frame-Options': 'DENY',
-    // No external scripts, fonts or trackers. Images may additionally come
-    // from Amazon's media CDN, which is where Product Advertising API image
-    // URLs are served from.
-    'Content-Security-Policy':
-      "default-src 'self'; " +
-      "img-src 'self' data: https://m.media-amazon.com https://*.ssl-images-amazon.com; " +
-      "style-src 'self'; script-src 'self'; " +
-      "form-action 'self'; frame-ancestors 'none'; base-uri 'self'",
+    'Content-Security-Policy': csp,
   });
   next();
 });

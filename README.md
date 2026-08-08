@@ -156,6 +156,54 @@ short and next to the button rather than a banner across the top.
 
 ---
 
+## Search Console, Bing and Google Analytics
+
+All three are environment variables — no code editing. Set them in Coolify and redeploy.
+
+### Google Search Console
+
+Pick the **HTML tag** method in Search Console. It gives you
+`<meta name="google-site-verification" content="AbC123…">`. Set **only the content value**:
+
+```
+GOOGLE_SITE_VERIFICATION=AbC123…
+```
+
+The tag is then rendered in `<head>` on every page. (`BING_SITE_VERIFICATION` works the same way
+for Bing Webmaster Tools.)
+
+The **HTML file** method also works — drop the `google….html` file into `public/` and it is served
+from the root.
+
+Once verified, submit `https://sarkarperfume.com/sitemap.xml`.
+
+### Google Analytics 4
+
+```
+GA_MEASUREMENT_ID=G-XXXXXXXXXX
+```
+
+**Leave it empty and nothing changes** — the site stays completely cookieless, makes zero
+third-party requests, and shows no consent banner. That is the default.
+
+Setting it changes four things automatically:
+
+1. The CSP opens up for `googletagmanager.com` and `google-analytics.com` — without this the
+   browser would block GA outright, which is the usual reason a pasted GA snippet "does nothing".
+2. A consent banner appears.
+3. **GA only loads after the visitor clicks Accept.** Loading it first and asking afterwards sets
+   Google's cookies before consent exists, which is what the DPDP Act and GDPR prohibit. Declining
+   loads nothing at all; the choice is kept in `localStorage`, not a cookie.
+4. The privacy policy switches to wording that describes Google Analytics, so the page does not
+   claim you set no cookies while you are setting them.
+
+Verified both ways: with GA off there are no Google requests and the CSP stays `script-src 'self'`;
+with GA on, zero Google requests fire until Accept is clicked, then `gtag/js` loads.
+
+> You already have cookieless analytics in `/admin` — page views, visitors and per-product
+> click-through. GA gives you more (demographics, search queries via Search Console linking), at
+> the cost of a consent banner and a slower page. Running both is fine.
+
 ## SEO
 
 **Primary:** `sarkar perfume`, `sarkar perfumes`, `buy sarkar perfume`

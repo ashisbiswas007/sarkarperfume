@@ -1,7 +1,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { config } from '../config.js';
+import { config, gaEnabled } from '../config.js';
 import { brands } from '../store.js';
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'public');
@@ -199,6 +199,8 @@ export function layout({
 
 <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="${asset('/css/site.css')}">
+${config.verification.google ? `<meta name="google-site-verification" content="${esc(config.verification.google)}">` : ''}
+${config.verification.bing ? `<meta name="msvalidate.01" content="${esc(config.verification.bing)}">` : ''}
 ${schemas.map(jsonLd).join('\n')}
 </head>
 <body>
@@ -206,6 +208,12 @@ ${header(canonical)}
 <main id="main">${body}</main>
 ${footer()}
 <script src="${asset('/js/site.js')}" defer></script>
+${
+  gaEnabled
+    ? `<script id="ga-loader" src="${asset('/js/consent.js')}"
+    data-ga="${esc(config.ga.measurementId)}" defer></script>`
+    : ''
+}
 </body>
 </html>`;
 }
