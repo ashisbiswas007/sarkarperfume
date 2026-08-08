@@ -135,9 +135,26 @@ function footer() {
       </div>
 
       <div class="legal-strip">
+        <p><strong>We are a reviewer and affiliate, not a brand or a shop.</strong>
+        Sarkar Perfumes is an independent website run by ${esc(config.owner.name)}, reviewing new
+        and trending fragrances and linking to where they are sold. The site is named after him —
+        Sarkar is his family name. We do not manufacture, own, stock or sell any product listed
+        here, and we take no payments; every purchase is completed on Amazon.</p>
+
+        <p><strong>Not affiliated with any brand we cover.</strong>
+        Where a brand or product name resembles this site's name, that resemblance is a
+        coincidence of surname and nothing more. We are not the official website, store or
+        authorised retailer of Sarkar (the fragrance brand founded by Bhuvan Bam and partners),
+        Armaf, Dior, Chanel, Versace, Paco Rabanne, Jean Paul Gaultier, Davidoff, Bvlgari, or any
+        other brand featured here, and we are not endorsed by or connected to any of them. All
+        brand names, product names and trademarks are the property of their respective owners and
+        are used only to identify the products we review.
+        <a href="/disclaimer">Full disclaimer</a></p>
+
         <p><strong>${esc(config.amazonDisclosure)}</strong>
-        ${esc(config.independenceNotice)}</p>
-        <p>${esc(config.priceDisclaimer)}</p>
+        This site participates in the Amazon Associates Program and earns advertising fees from
+        qualifying purchases, at no extra cost to you.
+        ${esc(config.priceDisclaimer)}</p>
       </div>
 
       <p class="copyright">© ${year} ${esc(config.domain)}</p>

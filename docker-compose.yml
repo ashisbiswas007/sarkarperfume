@@ -1,0 +1,47 @@
+# Deployment for Coolify (and plain `docker compose up`).
+#
+# In Coolify: New Resource -> Docker Compose -> point at this repo. Set the
+# environment variables listed below in Coolify's UI; ADMIN_PASSWORD and
+# SESSION_SECRET have no defaults on purpose, so a deploy fails loudly rather
+# than going live with a guessable admin password.
+
+services:
+  sarkarperfume:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    restart: unless-stopped
+
+    environment:
+      # Coolify replaces this with the domain you assign and routes traffic to
+      # port 3000. Outside Coolify it is simply ignored.
+      - SERVICE_FQDN_SARKARPERFUME_3000
+      - NODE_ENV=production
+      - PORT=3000
+      # Public site URL, no trailing slash. Drives canonical tags and sitemap,
+      # so it must be the real domain or SEO breaks.
+      - SITE_URL=${SITE_URL:-https://sarkarperfume.com}
+      # Amazon Associates Store ID. Public - it appears in every outbound link.
+      - AMAZON_ASSOCIATE_TAG=${AMAZON_ASSOCIATE_TAG:-0070e39-21}
+      - AMAZON_MARKETPLACE=${AMAZON_MARKETPLACE:-amazon.in}
+      # No defaults. Set both in Coolify before deploying.
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
+      - SESSION_SECRET=${SESSION_SECRET:?set SESSION_SECRET}
+
+    ports:
+      - "3000"
+
+    volumes:
+      # Product catalogue and analytics. Without this every redeploy wipes your
+      # admin edits and all traffic history.
+      - sarkarperfume-data:/app/data
+
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:3000/healthz"]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+      retries: 3
+
+volumes:
+  sarkarperfume-data:

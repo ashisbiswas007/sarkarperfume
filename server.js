@@ -53,6 +53,10 @@ app.use((req, res, next) => {
 const isProd = process.env.NODE_ENV === 'production';
 app.use(express.static(path.join(__dirname, 'public'), { maxAge: isProd ? '7d' : 0 }));
 
+// Container healthcheck. Kept above the routers and out of analytics so the
+// orchestrator's polling does not show up as traffic.
+app.get('/healthz', (req, res) => res.type('text/plain').send('ok'));
+
 app.use('/admin', adminRouter);
 app.use('/', publicRouter);
 app.use(notFoundHandler);

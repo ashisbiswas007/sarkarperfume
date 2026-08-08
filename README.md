@@ -232,14 +232,49 @@ recent. A catalogue that visibly grows and stays accurate is what earns durable 
 
 ## Deploying
 
-Any Node host works — Render, Railway, Fly.io, a VPS. Set the `.env` values as environment
-variables, run `npm start`, point the domain at it.
+The repo ships a `Dockerfile` and `docker-compose.yml`. Both were built and run locally before
+committing — image builds, container reports healthy, and data survives a `--force-recreate`.
 
-1. **Persistent disk.** `data/products.json` and `data/events.ndjson` are written at runtime.
-   On a platform with an ephemeral filesystem, mount a volume at `data/` or your edits and
-   analytics vanish on redeploy.
-2. **HTTPS.** Put it behind a proxy that terminates TLS. `trust proxy` is already enabled so
-   visitor IPs resolve correctly.
+### Coolify
+
+1. **New Resource → Docker Compose**, point it at this repo, branch `main`.
+2. Set these environment variables in Coolify **before** the first deploy:
+
+   | Variable | Value |
+   |---|---|
+   | `ADMIN_PASSWORD` | a real password — no default, deploy fails without it |
+   | `SESSION_SECRET` | a long random string — same |
+   | `SITE_URL` | `https://sarkarperfume.com` |
+   | `AMAZON_ASSOCIATE_TAG` | `0070e39-21` (already the default) |
+
+3. Assign the domain. Coolify reads `SERVICE_FQDN_SARKARPERFUME_3000` from the compose file and
+   routes to port 3000 automatically.
+4. Deploy.
+
+`ADMIN_PASSWORD` and `SESSION_SECRET` use compose's `${VAR:?}` form deliberately — the deploy
+aborts with a clear message rather than quietly going live with a guessable admin password.
+
+### The data volume matters
+
+`sarkarperfume-data` is mounted at `/app/data`. It holds the catalogue and the analytics log.
+**Without it, every redeploy wipes your admin edits and all traffic history.**
+
+On first boot the entrypoint seeds `products.json` from the copy baked into the image, then never
+touches it again. So after the first deploy **the volume is the source of truth, not git** —
+editing `data/products.json` in the repo and pushing will not change the live catalogue. Use
+`/admin`. (To force a reset from the repo copy, delete the volume and redeploy.)
+
+### Plain Docker
+
+```bash
+ADMIN_PASSWORD=... SESSION_SECRET=... docker compose up -d --build
+```
+
+### Anything else
+
+Any Node host works — Render, Railway, Fly.io, a VPS. Set the `.env` values as environment
+variables and run `npm start`. Put it behind a proxy that terminates TLS; `trust proxy` is already
+enabled so visitor IPs resolve correctly for analytics.
 
 GitHub Pages will not work — it serves static files only, and the admin and analytics need a
 running server.
@@ -249,6 +284,9 @@ running server.
 ## Layout
 
 ```
+Dockerfile             Production image (node:22-alpine, tini, healthcheck)
+docker-compose.yml     Coolify / docker compose deployment
+docker-entrypoint.sh   Seeds the data volume on first boot
 server.js              Express app, security headers, .env loading
 src/
   config.js            Config, Amazon URL builder, price formatting/gating

@@ -153,24 +153,52 @@ export function homePage(sarkar, others, brandList = []) {
     </section>
 
     <section class="section prose">
-      <h2>About the Sarkar range</h2>
+      <h2>What we cover</h2>
+      <p>
+        Sarkar Perfumes is an independent fragrance site run by
+        <strong>${esc(config.owner.name)}</strong>. We review new and trending perfumes, explain
+        what each one actually smells like and who it suits, and link you to the Amazon listing so
+        you can buy it at the current price. <strong>We are not a brand and we do not sell
+        anything ourselves</strong> — think of us as the person who has already read every listing
+        so you do not have to.
+      </p>
+
+      <h3>The Sarkar range</h3>
       <p>
         Sarkar is a premium Indian fragrance label founded by Bhuvan Bam, Neel Gogia, Rohit Raj
         and Jag Chima, launched in August 2026 after roughly three years of development. The
         collection is four unisex parfums: <a href="/perfume/sarkar-orion">Orion</a>,
         <a href="/perfume/sarkar-noble">Noble</a>, <a href="/perfume/sarkar-throne">Throne</a>
         and <a href="/perfume/sarkar-regal">Regal</a>.
+        <em>(The brand is unconnected to this site — we simply cover it, as we cover
+        every other brand here.)</em>
       </p>
       <p>
         What makes them worth attention is the concentration. Most mainstream eau de parfum sits
         around 15–20% aromatic compound, and eau de toilette nearer 10%. A stated 25% is genuinely
         parfum territory, and concentration is the single biggest driver of how long a fragrance
-        lasts on skin. It also means fewer sprays — two is usually plenty.
+        lasts on skin. It also means fewer sprays — two is usually plenty. Orion, Noble and Throne
+        were formulated in France; Regal was developed in Spain, and all four are IFRA compliant
+        in 100 ml bottles. <a href="/compare">Compare all four side by side →</a>
+      </p>
+
+      <h3>Everything else worth knowing about</h3>
+      <p>
+        A single brand is a poor way to choose a fragrance, so the catalogue runs wider.
+        <a href="/brand/armaf">Armaf</a> is the value benchmark in India — the Club de Nuit line
+        delivers projection that competes with bottles costing several times more.
+        <a href="/brand/chanel">Chanel</a> and <a href="/brand/dior">Dior</a> sit at the polished,
+        expensive end, where you are paying for blending and materials rather than performance.
+        <a href="/brand/paco-rabanne">Paco Rabanne</a>,
+        <a href="/brand/jean-paul-gaultier">Jean Paul Gaultier</a>,
+        <a href="/brand/davidoff">Davidoff</a>, <a href="/brand/versace">Versace</a> and
+        <a href="/brand/bvlgari">Bvlgari</a> fill in the classics that have earned their place.
       </p>
       <p>
-        Orion, Noble and Throne were formulated in France; Regal was developed in Spain. All four
-        are IFRA compliant and sold in 100 ml bottles.
-        <a href="/compare">Compare all four side by side →</a>
+        Every product gets the same treatment: what it smells like, what it costs on Amazon on the
+        date we checked, who it suits, and a plain list of what does not work about it. If a
+        fragrance is the wrong choice for your climate or your office, we say so — that is the
+        whole point of the site. <a href="/fragrances">Browse the full catalogue →</a>
       </p>
     </section>
 
