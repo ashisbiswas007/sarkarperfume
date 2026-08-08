@@ -237,7 +237,14 @@ committing — image builds, container reports healthy, and data survives a `--f
 
 ### Coolify
 
+> **The compose file must be named `docker-compose.yaml`, not `.yml`.** Coolify hardcodes
+> `/docker-compose.yaml` and reverts the "Docker Compose Location" field if you change it, so a
+> `.yml` file is never found and you get *"Failed to read the Docker Compose file from the
+> repository"* ([coolify#4098](https://github.com/coollabsio/coolify/issues/4098)). Do not rename
+> this file.
+
 1. **New Resource → Docker Compose**, point it at this repo, branch `main`.
+   Leave **Base Directory** as `/` and **Docker Compose Location** as `/docker-compose.yaml`.
 2. Set these environment variables in Coolify **before** the first deploy:
 
    | Variable | Value |
@@ -285,7 +292,7 @@ running server.
 
 ```
 Dockerfile             Production image (node:22-alpine, tini, healthcheck)
-docker-compose.yml     Coolify / docker compose deployment
+docker-compose.yaml    Coolify / docker compose deployment (.yaml, not .yml — see above)
 docker-entrypoint.sh   Seeds the data volume on first boot
 server.js              Express app, security headers, .env loading
 src/
