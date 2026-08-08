@@ -27,6 +27,39 @@ const { adminRouter } = await import('./src/routes/admin.js');
 
 initAnalytics();
 
+/**
+ * Production safety gate.
+ *
+ * This lives here rather than in docker-compose.yml because compose's
+ * required-variable syntax (${VAR:?}) breaks the file for any tool that parses
+ * it before the environment exists - Coolify reads it the moment you connect
+ * the repo, and reports the whole file as unreadable.
+ *
+ * Failing at boot instead puts a clear message in the deploy logs, and still
+ * makes it impossible to go live with the development defaults.
+ */
+if (process.env.NODE_ENV === 'production') {
+  const problems = [];
+  const { password, sessionSecret } = config.admin;
+
+  if (!process.env.ADMIN_PASSWORD || password === 'change-me-now') {
+    problems.push('ADMIN_PASSWORD is not set (anyone could reach /admin)');
+  }
+  if (!process.env.SESSION_SECRET || sessionSecret === 'dev-only-insecure-secret') {
+    problems.push('SESSION_SECRET is not set (admin sessions would be forgeable)');
+  }
+  if (sessionSecret && sessionSecret.length < 16) {
+    problems.push('SESSION_SECRET is too short — use at least 16 random characters');
+  }
+
+  if (problems.length) {
+    console.error('\n  Refusing to start in production:\n');
+    for (const problem of problems) console.error(`    - ${problem}`);
+    console.error('\n  Set these in Coolify (or your host) and redeploy.\n');
+    process.exit(1);
+  }
+}
+
 const app = express();
 app.disable('x-powered-by');
 app.set('trust proxy', 1); // Correct client IPs behind a reverse proxy.

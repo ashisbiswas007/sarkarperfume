@@ -1,9 +1,16 @@
 # Deployment for Coolify (and plain `docker compose up`).
 #
-# In Coolify: New Resource -> Docker Compose -> point at this repo. Set the
-# environment variables listed below in Coolify's UI; ADMIN_PASSWORD and
-# SESSION_SECRET have no defaults on purpose, so a deploy fails loudly rather
-# than going live with a guessable admin password.
+# In Coolify: New Resource -> Docker Compose -> point at this repo.
+#
+# Every variable below resolves without any environment set, because Coolify
+# parses this file the moment you load the repo - before you have had a chance
+# to enter anything. Compose's required-variable form (${VAR:?message}) aborts
+# that parse and surfaces as "Failed to read the Docker Compose file from the
+# repository", so it is deliberately not used here.
+#
+# ADMIN_PASSWORD and SESSION_SECRET are still mandatory - server.js refuses to
+# boot in production without them, so the container fails loudly in the deploy
+# logs instead of quietly going live with a guessable admin password.
 
 services:
   sarkarperfume:
@@ -24,9 +31,10 @@ services:
       # Amazon Associates Store ID. Public - it appears in every outbound link.
       - AMAZON_ASSOCIATE_TAG=${AMAZON_ASSOCIATE_TAG:-0070e39-21}
       - AMAZON_MARKETPLACE=${AMAZON_MARKETPLACE:-amazon.in}
-      # No defaults. Set both in Coolify before deploying.
-      - ADMIN_PASSWORD=${ADMIN_PASSWORD:?set ADMIN_PASSWORD}
-      - SESSION_SECRET=${SESSION_SECRET:?set SESSION_SECRET}
+      # Set both in Coolify before deploying. Left empty here so the file
+      # always parses; server.js enforces them at boot.
+      - ADMIN_PASSWORD=${ADMIN_PASSWORD:-}
+      - SESSION_SECRET=${SESSION_SECRET:-}
 
     ports:
       - "3000"
