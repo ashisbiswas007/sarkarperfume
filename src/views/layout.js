@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config } from '../config.js';
+import { brands } from '../store.js';
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'public');
 
@@ -36,18 +37,34 @@ export function jsonLd(data) {
   return `<script type="application/ld+json">${json}</script>`;
 }
 
-const NAV = [
-  { href: '/', label: 'Shop' },
-  { href: '/sarkar', label: 'Sarkar' },
-  { href: '/fragrances', label: 'All Fragrances' },
-  { href: '/guide', label: 'Guide' },
-];
+/**
+ * Navigation. The first two brands by sort order get their own top-level
+ * entry, so featuring a brand is a matter of setting low `order` values on its
+ * products rather than editing this file.
+ */
+function navItems() {
+  const featured = brands()
+    .slice(0, 2)
+    .map((brand) => ({
+      href: brand.slug === 'sarkar' ? '/sarkar' : `/brand/${brand.slug}`,
+      label: brand.name,
+    }));
+
+  return [
+    { href: '/', label: 'Shop' },
+    ...featured,
+    { href: '/fragrances', label: 'All Fragrances' },
+    { href: '/guide', label: 'Guide' },
+  ];
+}
 
 function header(current) {
-  const links = NAV.map(
-    (item) =>
-      `<a href="${item.href}"${item.href === current ? ' aria-current="page"' : ''}>${esc(item.label)}</a>`
-  ).join('');
+  const links = navItems()
+    .map(
+      (item) =>
+        `<a href="${item.href}"${item.href === current ? ' aria-current="page"' : ''}>${esc(item.label)}</a>`
+    )
+    .join('');
 
   return `
   <header class="site-header">
@@ -87,15 +104,25 @@ function footer() {
           </div>
         </div>
         <div>
-          <h3>Shop</h3>
+          <h3>Shop by brand</h3>
           <ul class="plain">
-            <li><a href="/sarkar">Sarkar collection</a></li>
+            ${brands()
+              .map(
+                (b) =>
+                  `<li><a href="${b.slug === 'sarkar' ? '/sarkar' : `/brand/${b.slug}`}">${esc(b.name)} perfumes</a></li>`
+              )
+              .join('')}
+          </ul>
+        </div>
+        <div>
+          <h3>Browse</h3>
+          <ul class="plain">
             <li><a href="/fragrances">All fragrances</a></li>
             <li><a href="/compare">Compare Sarkar</a></li>
             <li><a href="/guide">Buying guide</a></li>
           </ul>
         </div>
-        <div>
+        <div class="footer-info">
           <h3>Info</h3>
           <ul class="plain">
             <li><a href="/about">About</a></li>
@@ -118,9 +145,16 @@ function footer() {
   </footer>`;
 }
 
-export function layout({ title, description, canonical, body, schemas = [], ogType = 'website' }) {
+export function layout({
+  title, description, canonical, body, schemas = [], ogType = 'website', image = null,
+}) {
   const url = config.siteUrl + canonical;
-  const ogImage = `${config.siteUrl}/img/og-sarkar-perfume.svg`;
+
+  // A product's own photograph makes a far better social card than the generic
+  // site image, and gives the page a real image for Google Images to index.
+  const ogImage = image
+    ? image.startsWith('http') ? image : config.siteUrl + image
+    : `${config.siteUrl}/img/og-sarkar-perfume.svg`;
 
   return `<!DOCTYPE html>
 <html lang="en-IN">

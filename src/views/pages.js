@@ -6,8 +6,20 @@ import {
 import { config, displayPrice } from '../config.js';
 import {
   websiteSchema, organizationSchema, breadcrumbSchema, faqSchema,
-  productSchema, itemListSchema, articleSchema,
+  productSchema, itemListSchema, articleSchema, collectionPageSchema, brandSchema,
 } from '../seo.js';
+
+/** Brand strip - internal links that spread crawl equity to every brand page. */
+function brandStrip(brands, currentSlug = null) {
+  const links = brands
+    .filter((b) => b.slug !== currentSlug)
+    .map(
+      (b) => `<a class="brand-chip" href="${b.slug === 'sarkar' ? '/sarkar' : `/brand/${b.slug}`}">
+        ${esc(b.name)}<span>${b.count}</span></a>`
+    )
+    .join('');
+  return links ? `<div class="brand-strip">${links}</div>` : '';
+}
 
 /* ------------------------------------------------------------- shared */
 
@@ -70,7 +82,7 @@ const HOME_FAQ = [
   },
 ];
 
-export function homePage(sarkar, others) {
+export function homePage(sarkar, others, brandList = []) {
   const featured = sarkar[0];
   const featuredPrice = featured ? displayPrice(featured) : null;
 
@@ -127,6 +139,11 @@ export function homePage(sarkar, others) {
            </section>`
         : ''
     }
+
+    <section class="section">
+      <h2 class="strip-head">Shop by brand</h2>
+      ${brandStrip(brandList)}
+    </section>
 
     <section class="section usp-row">
       <div class="usp"><strong>25% oil concentration</strong><span>Parfum strength, not body spray</span></div>
@@ -280,6 +297,7 @@ export function productPage(product, related) {
     description: (product.summary || product.tagline).slice(0, 155),
     canonical: `/perfume/${product.slug}`,
     ogType: 'product',
+    image: product.image || null,
     body,
     schemas: [productSchema(product), breadcrumbSchema(trail), faqSchema(product.faq)].filter(Boolean),
   });
@@ -316,7 +334,7 @@ export function sarkarPage(sarkar) {
   });
 }
 
-export function fragrancesPage(all) {
+export function fragrancesPage(all, brandList) {
   const trail = [{ href: '/', label: 'Shop' }, { label: 'All fragrances' }];
 
   const body = `
@@ -327,16 +345,112 @@ export function fragrancesPage(all) {
       <p class="lede">Every perfume in the catalogue — the Sarkar range plus designer and
       best-selling scents worth the money, at every price point.</p>
     </header>
+    <section class="section">
+      <h2 class="strip-head">Shop by brand</h2>
+      ${brandStrip(brandList)}
+    </section>
     <section class="section">${grid(all)}</section>
   </div>`;
 
   return layout({
     title: 'All Fragrances — Shop Perfumes Online | Sarkar Perfumes',
     description:
-      'Browse the full perfume catalogue: the Sarkar collection plus best-selling designer fragrances from Dior, Chanel, Versace, Armaf and more.',
+      'Browse the full perfume catalogue: the Sarkar collection plus best-selling fragrances from Armaf, Dior, Chanel, Versace and more. Check prices on Amazon.',
     canonical: '/fragrances',
     body,
-    schemas: [breadcrumbSchema(trail), itemListSchema(all, 'All fragrances')],
+    schemas: [
+      breadcrumbSchema(trail),
+      collectionPageSchema({
+        name: 'All fragrances',
+        description: 'The full perfume catalogue at Sarkar Perfumes.',
+        path: '/fragrances',
+        products: all,
+      }),
+    ],
+  });
+}
+
+/* ------------------------------------------------------- brand pages */
+
+export function brandPage(brand, products, brandList) {
+  const trail = [
+    { href: '/', label: 'Shop' },
+    { href: '/fragrances', label: 'Fragrances' },
+    { label: brand.name },
+  ];
+
+  // Written per brand so the page has genuine copy to rank on rather than a
+  // template with the name swapped in.
+  const intros = {
+    armaf:
+      'Armaf is a UAE fragrance house that has become one of the best-selling perfume brands in India, largely on the strength of the Club de Nuit line. The appeal is straightforward: performance and projection that compete with designer bottles costing several times more. The compositions are often openly inspired by well-known niche and designer scents, and the materials are thinner under close inspection — but at the price, very little else comes near.',
+    dior: 'Dior is one of the most established houses in modern perfumery, and Sauvage is among the best-selling men’s fragrances in the world. Expect polished compositions, strong performance and premium pricing.',
+    chanel:
+      'Chanel fragrances sit at the refined end of designer perfumery — better blended, drier and more restrained than most of what competes with them, and priced accordingly.',
+    versace: 'Versace fragrances are bold, sweet and built to be noticed. Eros in particular is a fixture of nights out across India.',
+    sarkar:
+      'Sarkar is a premium Indian fragrance brand launched in August 2026 by Bhuvan Bam, Neel Gogia, Rohit Raj and Jag Chima. Four unisex parfums at 25% oil concentration, formulated in France and Spain.',
+  };
+
+  const intro =
+    intros[brand.slug] ||
+    `${brand.name} fragrances available on Amazon India. Every product below links straight to its Amazon listing, where you can check the current price and buy.`;
+
+  const faq = [
+    {
+      q: `Where can I buy ${brand.name} perfumes in India?`,
+      a: `${brand.name} fragrances are sold on Amazon India. Every product on this page links directly to its Amazon listing, where you can check the current price and order. We are not a store — Amazon handles payment, delivery, returns and warranty.`,
+    },
+    {
+      q: `Which ${brand.name} perfume should I buy first?`,
+      a: `Start with the occasion rather than the scent. ${
+        products[0] ? `${products[0].name} is the most versatile starting point — ${products[0].bestFor.toLowerCase()}.` : ''
+      } Our buying guide walks through choosing by climate and skin type.`,
+    },
+    {
+      q: `Are ${brand.name} perfumes long lasting?`,
+      a: `Longevity varies by product and is listed on each one below, along with the season it suits best. As a rule, warm amber and oud compositions outlast fresh citrus ones, and higher oil concentration means longer wear.`,
+    },
+  ];
+
+  const body = `
+  <div class="wrap">
+    ${breadcrumbs(trail)}
+    <header class="page-head">
+      <h1>${esc(brand.name)} perfumes</h1>
+      <p class="lede">${esc(intro)}</p>
+    </header>
+
+    <section class="section">${grid(products)}</section>
+
+    <section class="section">
+      <h2 class="strip-head">Other brands</h2>
+      ${brandStrip(brandList, brand.slug)}
+    </section>
+
+    ${faqBlock(faq, `${brand.name} perfumes: common questions`)}
+  </div>`;
+
+  return layout({
+    title: `${brand.name} Perfumes — Buy Online in India | Sarkar Perfumes`,
+    description: `Shop ${brand.name} fragrances: ${products
+      .slice(0, 3)
+      .map((p) => p.name)
+      .join(', ')}${products.length > 3 ? ' and more' : ''}. Notes, longevity and current prices on Amazon.`.slice(0, 155),
+    canonical: `/brand/${brand.slug}`,
+    image: products.find((p) => p.image)?.image || null,
+    body,
+    schemas: [
+      breadcrumbSchema(trail),
+      brandSchema(brand, products),
+      collectionPageSchema({
+        name: `${brand.name} perfumes`,
+        description: intro,
+        path: `/brand/${brand.slug}`,
+        products,
+      }),
+      faqSchema(faq),
+    ],
   });
 }
 

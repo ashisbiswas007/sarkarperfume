@@ -14,6 +14,29 @@
   }
 
   /*
+   * Product image fallback.
+   *
+   * Amazon's image URLs can expire or change. Rather than show a broken image,
+   * swap in the generated bottle artwork that is already sitting behind it.
+   * Uses a capturing listener because 'error' on <img> does not bubble.
+   */
+  document.addEventListener(
+    'error',
+    function (event) {
+      var img = event.target;
+      if (!img || img.tagName !== 'IMG' || !img.hasAttribute('data-fallback')) return;
+
+      var wrap = img.parentNode;
+      var fallback = wrap && wrap.querySelector('.photo-fallback');
+      if (!fallback) return;
+
+      img.hidden = true;
+      fallback.hidden = false;
+    },
+    true
+  );
+
+  /*
    * Affiliate click tracking.
    *
    * This deliberately does NOT intercept the click or redirect it. The link's

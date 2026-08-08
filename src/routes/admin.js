@@ -4,7 +4,7 @@ import {
 } from '../store.js';
 import { summary } from '../analytics.js';
 import { checkPassword, requireAuth, setSessionCookie, clearSessionCookie } from '../auth.js';
-import { isAmazonUrl } from '../config.js';
+import { isAmazonUrl, isAllowedImage } from '../config.js';
 import { loginPage, dashboardPage, productsPage, productEditPage, helpPage } from '../views/admin.js';
 
 export const adminRouter = express.Router();
@@ -139,6 +139,9 @@ function validate(patch) {
   }
   if (patch.asin && !/^[A-Z0-9]{10}$/i.test(patch.asin)) {
     return 'An ASIN is exactly 10 letters and digits — the part of an Amazon URL after /dp/. Check what you pasted.';
+  }
+  if (!isAllowedImage(patch.image)) {
+    return 'The image must be either a path to your own file (starting with /) or an https URL on Amazon’s image CDN (m.media-amazon.com). Images from anywhere else are blocked by the site’s content security policy and would not load anyway.';
   }
   return null;
 }

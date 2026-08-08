@@ -426,12 +426,29 @@ export function productEditPage(product, { isNew = false, flash = '', error = ''
     </section>
 
     <section class="panel">
-      <h2>Image</h2>
-      ${input('image', 'Image path or URL', product.image || '', 'Optional. Leave blank and the site generates bottle artwork from the colour below. Put your own photos in <code>public/img/products/</code> and reference them as <code>/img/products/name.jpg</code>.')}
-      ${input('color', 'Bottle colour', product.color || '', 'Hex code, e.g. <code>#c9a227</code>. Used for the generated artwork — pick something that suits the scent.')}
-      <p class="hint"><strong>Do not use the brand’s own product photos.</strong> Those are
-      copyrighted, and that is a separate issue from being allowed to name the brand. Use your own
-      photographs, or leave this blank.</p>
+      <h2>Product image</h2>
+      <div class="notice">
+        <strong>Two sources are accepted, and nothing else.</strong>
+        <ol class="tight">
+          <li><strong>Amazon's image CDN</strong> — an <code>https://m.media-amazon.com/…</code>
+              URL. The licensed way to obtain these is Amazon's Product Advertising API, which
+              you can apply for once your account has made three qualifying sales. Amazon's old
+              SiteStripe image links have been retired, so an image cannot be derived from the
+              ASIN alone.</li>
+          <li><strong>Your own photographs</strong> — put the file in
+              <code>public/img/products/</code> and enter <code>/img/products/name.jpg</code>.</li>
+        </ol>
+        Anything else is rejected on save and would be blocked by the site's content security
+        policy in any case. Do not copy a brand's product photography from its own website —
+        that is copyright infringement, and a separate matter from being allowed to name the brand.
+      </div>
+      ${input('image', 'Image URL or path', product.image || '', 'Leave blank to use generated bottle artwork instead. If a URL stops working, the site falls back to the artwork automatically rather than showing a broken image.')}
+      ${
+        product.image
+          ? `<p class="hint">Current image:<br><img src="${esc(product.image)}" alt="" style="max-width:150px;max-height:150px;object-fit:contain;background:#fff;border-radius:8px;padding:6px;margin-top:6px"></p>`
+          : ''
+      }
+      ${input('color', 'Bottle colour', product.color || '', 'Hex code, e.g. <code>#c9a227</code>. Drives the generated artwork used when there is no photo — pick something that suits the scent.')}
     </section>
 
     <section class="panel">

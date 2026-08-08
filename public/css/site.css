@@ -105,7 +105,37 @@ h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
 
 .bottle { width: 100%; height: auto; display: block; max-width: 200px; margin: 0 auto; }
 .bottle-hero { max-width: 300px; }
-.product-photo { display: block; margin: 0 auto; object-fit: contain; }
+
+/* Real product photography, with the generated bottle sitting behind as a
+   fallback in case an Amazon image URL stops resolving. */
+.product-image { display: block; }
+.product-photo {
+  display: block; margin: 0 auto;
+  max-width: 200px; width: 100%; height: 200px;
+  object-fit: contain;
+  /* Product shots are usually on white; a light plate keeps them from
+     looking like cut-outs floating on the dark background. */
+  background: #fff; border-radius: 10px; padding: .5rem;
+}
+.product-photo-hero { max-width: 320px; height: 320px; }
+.photo-fallback[hidden] { display: none; }
+
+/* ----------------------------------------------------- brand strip */
+
+.strip-head { font-size: 1.05rem; font-family: var(--sans); letter-spacing: .01em; margin-bottom: .9rem; }
+.brand-strip { display: flex; flex-wrap: wrap; gap: .55rem; }
+.brand-chip {
+  display: inline-flex; align-items: center; gap: .45rem;
+  padding: .5rem 1rem; border-radius: 999px;
+  background: var(--bg-card); border: 1px solid var(--line);
+  color: var(--ink); text-decoration: none; font-size: .89rem;
+  transition: border-color .2s ease, color .2s ease;
+}
+.brand-chip:hover { border-color: var(--gold-dim); color: var(--gold); }
+.brand-chip span {
+  font-size: .72rem; color: var(--ink-dim);
+  background: var(--bg-raise); border-radius: 999px; padding: .05rem .45rem;
+}
 
 /* -------------------------------------------------------- buttons */
 
@@ -134,7 +164,9 @@ h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
   border: 1px dashed var(--line); box-shadow: none; cursor: default;
 }
 .btn-disabled:hover { transform: none; }
-.amz-icon { width: 19px; height: 19px; flex: none; }
+/* viewBox is 26x12 — keep that ratio or the smile squashes. */
+.amz-icon { width: 26px; height: 12px; flex: none; }
+.btn-buy-lg .amz-icon { width: 30px; height: 14px; }
 
 .ad-note {
   display: block; margin-top: .5rem;
@@ -315,7 +347,7 @@ h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
 /* --------------------------------------------------------- footer */
 
 .site-footer { border-top: 1px solid var(--line); background: #09080a; padding: 2.5rem 0 1.5rem; margin-top: 2rem; }
-.footer-grid { display: grid; gap: 2rem; grid-template-columns: 2fr 1fr 1fr; margin-bottom: 2rem; }
+.footer-grid { display: grid; gap: 2rem; grid-template-columns: 1.8fr 1fr 1fr 1fr; margin-bottom: 2rem; }
 .footer-brand { display: flex; gap: .8rem; align-items: flex-start; }
 .footer-brand strong { font-family: var(--serif); font-size: 1.05rem; }
 .footer-brand p { color: var(--ink-dim); font-size: .85rem; margin: .2rem 0 0; max-width: 42ch; }
@@ -360,7 +392,7 @@ h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
 
   /* Keep the CTA on one line in a narrow two-column grid. */
   .btn-buy { font-size: .82rem; padding: .6rem .7rem; gap: .35rem; white-space: nowrap; }
-  .amz-icon { width: 16px; height: 16px; }
+  .amz-icon { width: 20px; height: 9px; }
   .card .ad-note { font-size: .66rem; line-height: 1.35; }
   .proscons { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }

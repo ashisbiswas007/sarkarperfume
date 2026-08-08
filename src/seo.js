@@ -120,6 +120,45 @@ export function productSchema(product) {
   return schema;
 }
 
+/**
+ * CollectionPage wrapping an ItemList. Category and brand pages are the
+ * highest-value pages to get indexed after the products themselves - they are
+ * what rank for "<brand> perfume" queries - so they get their own page type
+ * rather than being left as generic WebPages.
+ */
+export function collectionPageSchema({ name, description, path, products }) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name,
+    description,
+    url: config.siteUrl + path,
+    isPartOf: { '@type': 'WebSite', name: config.siteName, url: config.siteUrl },
+    inLanguage: 'en-IN',
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: products.length,
+      itemListElement: products.map((product, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        url: `${config.siteUrl}/perfume/${product.slug}`,
+        name: `${product.brand} ${product.name}`,
+      })),
+    },
+  };
+}
+
+/** Brand entity page. Helps Google connect the collection page to the brand. */
+export function brandSchema(brand, products) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'Brand',
+    name: brand.name,
+    url: `${config.siteUrl}/brand/${brand.slug}`,
+    description: `${brand.name} fragrances available on Amazon India — ${products.length} product${products.length === 1 ? '' : 's'} listed.`,
+  };
+}
+
 export function itemListSchema(products, listName) {
   return {
     '@context': 'https://schema.org',

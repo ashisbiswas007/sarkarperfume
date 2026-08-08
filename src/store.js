@@ -65,6 +65,39 @@ export function getProduct(slug) {
   return load().products.find((p) => p.slug === slug) || null;
 }
 
+/* ------------------------------------------------------------- brands */
+
+export function brandSlug(name) {
+  return slugify(name);
+}
+
+/**
+ * Every brand that has published products, with its product count.
+ * Drives the /brand/:slug pages and the "shop by brand" links, so adding a
+ * product for a new brand creates its collection page automatically.
+ */
+export function brands() {
+  const map = new Map();
+  for (const product of publishedProducts()) {
+    const slug = brandSlug(product.brand);
+    if (!map.has(slug)) {
+      map.set(slug, { slug, name: product.brand, count: 0, order: product.order ?? 99 });
+    }
+    const entry = map.get(slug);
+    entry.count++;
+    entry.order = Math.min(entry.order, product.order ?? 99);
+  }
+  return [...map.values()].sort((a, b) => a.order - b.order);
+}
+
+export function getBrand(slug) {
+  return brands().find((b) => b.slug === slug) || null;
+}
+
+export function productsByBrand(slug) {
+  return publishedProducts().filter((p) => brandSlug(p.brand) === slug);
+}
+
 /**
  * Merge a partial update into one product and persist.
  * Only whitelisted fields can be written, so a malformed admin POST can never

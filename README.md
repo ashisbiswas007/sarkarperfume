@@ -42,6 +42,7 @@ npm run check
 |---|---|
 | `/` | Catalogue homepage — Sarkar range first, then everything else |
 | `/sarkar` | The Sarkar collection |
+| `/brand/:slug` | Brand collection page — generated from the catalogue |
 | `/fragrances` | Full catalogue |
 | `/perfume/:slug` | Product page — image, price, buy button, details |
 | `/compare` | Orion vs Noble vs Throne vs Regal |
@@ -57,17 +58,28 @@ No database, no build step, no client framework, no external requests.
 
 ## Product images
 
-There are no photographs in this repo, and that is deliberate: **using a brand's own product
-photography is copyright infringement**, and that is a separate issue from being allowed to name
-the brand.
+The **Image** field on each product accepts exactly two things:
 
-Instead every product gets generated SVG bottle artwork built from its `color` field, so the
-catalogue looks like a shop immediately and any product you add later automatically has an
-image. Set a hex colour in the admin panel to change it.
+1. **An Amazon CDN URL** — `https://m.media-amazon.com/…`. This is where Amazon serves listing
+   images, and the licensed way to obtain the URLs is the **Product Advertising API (PA-API 5.0)**,
+   which you can apply for once your Associates account has made three qualifying sales.
+2. **Your own photograph** — put the file in `public/img/products/` and enter
+   `/img/products/name.jpg`.
 
-To use real photos: put your own shots in `public/img/products/` and set the product's **Image**
-field to `/img/products/whatever.jpg`. Your own photographs, or images you are licensed to use —
-Amazon's Product Advertising API is the compliant source for listing images if you get access.
+Anything else is rejected on save and blocked by the site's content security policy.
+
+> **Why images cannot be generated from the ASIN.** Amazon's old SiteStripe image endpoint
+> (`ws-na.amazon-adsystem.com/widgets/q?…&ID=AsinImage`) has been retired and no longer resolves,
+> so there is no supported way to derive an image URL from an ASIN alone. Scraping images off a
+> product page is prohibited by the Operating Agreement, so this codebase does not do it.
+
+Until you have real photos, every product renders **generated SVG bottle artwork** built from its
+`color` field — so the catalogue looks like a shop from day one, and any product added later
+automatically has an image. If a real image URL later 404s, the site silently falls back to the
+generated artwork rather than showing a broken image.
+
+Do not copy a brand's product photography from its own website. That is copyright infringement,
+and a separate matter from being allowed to name the brand.
 
 ---
 
@@ -139,17 +151,41 @@ short and next to the button rather than a banner across the top.
 ## SEO
 
 **Primary:** `sarkar perfume`, `sarkar perfumes`, `buy sarkar perfume`
-**Secondary:** `bhuvan bam perfume`, `sarkar orion/noble/throne/regal`, `sarkar perfume price`,
-`which sarkar perfume is best`, `sarkar throne vs regal`
+**Brand pages:** `armaf perfume`, `armaf club de nuit`, `dior sauvage price india`, …
+**Long tail:** `bhuvan bam perfume`, `sarkar orion/noble/throne/regal`, `sarkar perfume price`,
+`which sarkar perfume is best`, `sarkar throne vs regal`, `best perfume under 1500 india`
+
+### Brand pages are the growth mechanism
+
+`/brand/:slug` pages are generated from the catalogue. Add a product for a new brand and you get
+its collection page, its nav entry, its footer link, its brand chips and its sitemap row with no
+code change — so the site grows indexable, keyword-targeted pages simply by adding stock. The
+first two brands by sort order get a top-level nav entry, so featuring a brand means setting low
+`order` values on its products.
+
+Each brand page carries hand-written intro copy (see `brandPage()` in `views/pages.js`) rather
+than a template with the name swapped in. **Write real copy for each new brand you add** — a
+templated paragraph is thin content and will not rank.
+
+### On every page
 
 - Server-rendered HTML — no JavaScript needed to read anything
 - One `<h1>` per page, keyword-led titles under 60 chars, descriptions under 155
-- JSON-LD: `Product` with `Offer` (price + Amazon as seller, only when a dated price exists),
-  `WebSite`, `Organization`, `FAQPage`, `BreadcrumbList`, `ItemList`, `Article`
+- JSON-LD: `Product` + `Offer` (price and Amazon as seller, only when a dated price exists),
+  `CollectionPage`, `Brand`, `WebSite`, `Organization`, `FAQPage`, `BreadcrumbList`, `Article`
 - FAQ blocks written as direct answers to real queries — these win featured snippets
-- Dense internal linking between products, the comparison page and the guide
-- Static assets are content-versioned (`?v=`), so they cache hard without going stale
+- Product photos become the `og:image` for that page, and carry descriptive alt text
+  (brand + product + size + category) so they can rank in Google Images
+- Brand chips cross-link every collection page, spreading crawl equity
+- Static assets content-versioned (`?v=`), so they cache hard without going stale
 - Zero external requests: no web fonts, no CDN, no trackers
+
+### What actually compounds
+
+Rankings follow inventory and freshness here. The highest-leverage work, in order: get real ASINs
+and prices in so pages stop saying "Coming soon"; add real product images; add a brand and its
+range every few weeks with genuine intro copy; keep prices current so the "as of" dates stay
+recent. A catalogue that visibly grows and stays accurate is what earns durable positions.
 
 ---
 
@@ -160,10 +196,12 @@ short and next to the button rather than a banner across the top.
       (an `amazon.in` tag earns nothing on `amazon.com`)
 - [ ] `SITE_URL=https://sarkarperfume.com` so canonicals and the sitemap are right
 - [ ] `NODE_ENV=production` so static assets cache properly
-- [ ] **Add ASINs** for every product — 9 of 12 currently show "Coming soon"
+- [ ] **Add ASINs** for every product — 14 of 15 currently show "Coming soon"
 - [ ] **Verify every price** against its live Amazon listing and re-save
-- [ ] Check the note pyramids on the eight non-Sarkar products against their listings —
-      they are from public reference sources, not from the manufacturers directly
+- [ ] **Add real product images** once you have PA-API access, or shoot your own
+- [ ] Check the note pyramids on the non-Sarkar products against their listings — they come from
+      public reference sources, not from the manufacturers. The three newer Armaf entries ship
+      with empty note lists rather than guessed ones; fill them in from the listing
 - [ ] Replace `public/img/og-sarkar-perfume.svg` with a **1200×630 PNG or JPG** —
       WhatsApp, Facebook and X do not render SVG social previews
 - [ ] Run `npm run check` against the live domain

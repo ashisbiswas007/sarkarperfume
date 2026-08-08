@@ -1,9 +1,13 @@
 import express from 'express';
-import { sarkarProducts, otherProducts, getProduct, publishedProducts } from '../store.js';
+import {
+  sarkarProducts, otherProducts, getProduct, publishedProducts,
+  brands, getBrand, productsByBrand,
+} from '../store.js';
 import { track } from '../analytics.js';
 import { config } from '../config.js';
 import {
-  homePage, productPage, sarkarPage, fragrancesPage, comparePage, guidePage, notFoundPage,
+  homePage, productPage, sarkarPage, fragrancesPage, brandPage,
+  comparePage, guidePage, notFoundPage,
 } from '../views/pages.js';
 import {
   affiliateDisclosurePage, disclaimerPage, privacyPage, termsPage, aboutPage,
@@ -17,7 +21,7 @@ function send(res, html) {
 
 publicRouter.get('/', (req, res) => {
   track(req, { type: 'pageview', path: '/' });
-  send(res, homePage(sarkarProducts(), otherProducts()));
+  send(res, homePage(sarkarProducts(), otherProducts(), brands()));
 });
 
 publicRouter.get('/sarkar', (req, res) => {
@@ -27,7 +31,23 @@ publicRouter.get('/sarkar', (req, res) => {
 
 publicRouter.get('/fragrances', (req, res) => {
   track(req, { type: 'pageview', path: '/fragrances' });
-  send(res, fragrancesPage(publishedProducts()));
+  send(res, fragrancesPage(publishedProducts(), brands()));
+});
+
+/**
+ * Brand collection pages, generated from the catalogue - adding a product for
+ * a new brand creates its page, its nav entry and its sitemap row with no
+ * code change. These are what rank for "<brand> perfume" searches.
+ */
+publicRouter.get('/brand/:slug', (req, res, next) => {
+  // Sarkar has its own richer page; keep one canonical URL for it.
+  if (req.params.slug === 'sarkar') return res.redirect(301, '/sarkar');
+
+  const brand = getBrand(req.params.slug);
+  if (!brand) return next();
+
+  track(req, { type: 'pageview', path: `/brand/${brand.slug}` });
+  send(res, brandPage(brand, productsByBrand(brand.slug), brands()));
 });
 
 publicRouter.get('/compare', (req, res) => {
@@ -116,9 +136,13 @@ publicRouter.get('/sitemap.xml', (req, res) => {
     ['/terms', '0.3', 'yearly'],
   ];
 
+  const brandPages = brands()
+    .filter((b) => b.slug !== 'sarkar') // /sarkar is already listed above
+    .map((b) => [`/brand/${b.slug}`, '0.8', 'weekly']);
+
   const productPages = publishedProducts().map((p) => [`/perfume/${p.slug}`, '0.9', 'weekly']);
 
-  const urls = [...staticPages, ...productPages]
+  const urls = [...staticPages, ...brandPages, ...productPages]
     .map(
       ([path, priority, freq]) => `  <url>
     <loc>${config.siteUrl}${path}</loc>

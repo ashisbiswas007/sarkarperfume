@@ -90,6 +90,32 @@ export function hasLiveLink(product) {
   return buildAmazonUrl(product) !== null;
 }
 
+/**
+ * Product image sources we will render.
+ *
+ * Amazon's Operating Agreement treats product images as Program Content: they
+ * must be served by Amazon, and the licensed way to obtain the URLs is the
+ * Product Advertising API. Scraping them off a product page is not permitted,
+ * so there is no scraper here - the admin pastes a URL and we validate the host.
+ *
+ * (Amazon's old SiteStripe image endpoint, ws-*.amazon-adsystem.com, has been
+ * retired and no longer resolves, which is why images cannot be derived from an
+ * ASIN alone.)
+ */
+const AMAZON_IMAGE_HOSTS = /^(m\.media-amazon\.com|images-[a-z]+\.ssl-images-amazon\.com|images-[a-z]+\.amazon\.com)$/i;
+
+export function isAllowedImage(value) {
+  const text = String(value || '').trim();
+  if (!text) return true; // empty is fine - we fall back to generated artwork
+  if (text.startsWith('/')) return true; // your own file under public/
+  try {
+    const url = new URL(text);
+    return url.protocol === 'https:' && AMAZON_IMAGE_HOSTS.test(url.hostname);
+  } catch {
+    return false;
+  }
+}
+
 /** True only for an http(s) URL on a real Amazon host. Used to reject bad admin input. */
 export function isAmazonUrl(value) {
   try {

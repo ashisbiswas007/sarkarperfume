@@ -36,9 +36,13 @@ app.use((req, res, next) => {
     'X-Content-Type-Options': 'nosniff',
     'Referrer-Policy': 'strict-origin-when-cross-origin',
     'X-Frame-Options': 'DENY',
-    // Everything is same-origin: no external scripts, fonts, or trackers.
+    // No external scripts, fonts or trackers. Images may additionally come
+    // from Amazon's media CDN, which is where Product Advertising API image
+    // URLs are served from.
     'Content-Security-Policy':
-      "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; " +
+      "default-src 'self'; " +
+      "img-src 'self' data: https://m.media-amazon.com https://*.ssl-images-amazon.com; " +
+      "style-src 'self'; script-src 'self'; " +
       "form-action 'self'; frame-ancestors 'none'; base-uri 'self'",
   });
   next();

@@ -16,13 +16,28 @@
       "concentration": "Parfum · 25% oil concentration",
       "origin": "Formulated in France",
       "notes": {
-        "top": ["Lavender", "Lemon"],
-        "heart": ["Geranium", "Rose", "Cherry"],
-        "base": ["Patchouli", "Sandalwood", "Musk"]
+        "top": [
+          "Lavender",
+          "Lemon"
+        ],
+        "heart": [
+          "Geranium",
+          "Rose",
+          "Cherry"
+        ],
+        "base": [
+          "Patchouli",
+          "Sandalwood",
+          "Musk"
+        ]
       },
       "longevity": "Up to 8 hours",
       "season": "Best in warm weather, wearable year-round",
-      "occasions": ["Everyday wear", "Workdays", "Travel"],
+      "occasions": [
+        "Everyday wear",
+        "Workdays",
+        "Travel"
+      ],
       "asin": "B0GSZN5SSZ",
       "amazonUrl": "",
       "price": 1199,
@@ -77,13 +92,29 @@
       "concentration": "Parfum · 25% oil concentration",
       "origin": "Formulated in France",
       "notes": {
-        "top": ["Lemon", "Eucalyptus", "Bergamot"],
-        "heart": ["Pepper", "Cardamom", "Conifer"],
-        "base": ["Musk", "Cedarwood", "Patchouli"]
+        "top": [
+          "Lemon",
+          "Eucalyptus",
+          "Bergamot"
+        ],
+        "heart": [
+          "Pepper",
+          "Cardamom",
+          "Conifer"
+        ],
+        "base": [
+          "Musk",
+          "Cedarwood",
+          "Patchouli"
+        ]
       },
       "longevity": "Up to 8 hours",
       "season": "Year-round, particularly good in humidity",
-      "occasions": ["Office", "Meetings", "Client lunches"],
+      "occasions": [
+        "Office",
+        "Meetings",
+        "Client lunches"
+      ],
       "asin": "",
       "amazonUrl": "",
       "price": 1199,
@@ -134,13 +165,28 @@
       "concentration": "Parfum · 25% oil concentration",
       "origin": "Formulated in France",
       "notes": {
-        "top": ["Cardamom", "Ginger", "Tart raspberry"],
-        "heart": ["Leather", "Vanilla"],
-        "base": ["Amber", "Patchouli", "Cedarwood"]
+        "top": [
+          "Cardamom",
+          "Ginger",
+          "Tart raspberry"
+        ],
+        "heart": [
+          "Leather",
+          "Vanilla"
+        ],
+        "base": [
+          "Amber",
+          "Patchouli",
+          "Cedarwood"
+        ]
       },
       "longevity": "Up to 10 hours",
       "season": "Cooler weather and evenings",
-      "occasions": ["Late dinners", "Long drives", "Date night"],
+      "occasions": [
+        "Late dinners",
+        "Long drives",
+        "Date night"
+      ],
       "asin": "",
       "amazonUrl": "",
       "price": 1999,
@@ -191,13 +237,28 @@
       "concentration": "Parfum · 25% oil concentration",
       "origin": "Developed in Spain",
       "notes": {
-        "top": ["Oud", "Labdanum"],
-        "heart": ["Saffron", "Cedarwood", "Patchouli"],
-        "base": ["Amber", "Leather", "Musk"]
+        "top": [
+          "Oud",
+          "Labdanum"
+        ],
+        "heart": [
+          "Saffron",
+          "Cedarwood",
+          "Patchouli"
+        ],
+        "base": [
+          "Amber",
+          "Leather",
+          "Musk"
+        ]
       },
       "longevity": "Up to 10 hours",
       "season": "Cool weather, evenings, winter weddings",
-      "occasions": ["Weddings", "Black-tie", "Festivals"],
+      "occasions": [
+        "Weddings",
+        "Black-tie",
+        "Festivals"
+      ],
       "asin": "",
       "amazonUrl": "",
       "price": 1199,
@@ -234,14 +295,13 @@
         }
       ]
     },
-
     {
       "slug": "dior-sauvage-edp",
       "name": "Sauvage Eau de Parfum",
       "brand": "Dior",
       "isSarkar": false,
       "published": true,
-      "order": 10,
+      "order": 20,
       "color": "#3f5d7a",
       "image": "",
       "tagline": "The benchmark modern ambroxan fragrance",
@@ -250,13 +310,29 @@
       "concentration": "Eau de Parfum",
       "origin": "France",
       "notes": {
-        "top": ["Bergamot", "Mandarin"],
-        "heart": ["Sichuan pepper", "Lavender", "Star anise", "Nutmeg"],
-        "base": ["Ambroxan", "Vanilla", "Cedar"]
+        "top": [
+          "Bergamot",
+          "Mandarin"
+        ],
+        "heart": [
+          "Sichuan pepper",
+          "Lavender",
+          "Star anise",
+          "Nutmeg"
+        ],
+        "base": [
+          "Ambroxan",
+          "Vanilla",
+          "Cedar"
+        ]
       },
       "longevity": "8-10 hours",
       "season": "Year-round, excellent in cooler weather",
-      "occasions": ["Everyday", "Evening", "Office"],
+      "occasions": [
+        "Everyday",
+        "Evening",
+        "Office"
+      ],
       "asin": "",
       "amazonUrl": "",
       "price": null,
@@ -288,7 +364,7 @@
       "brand": "Chanel",
       "isSarkar": false,
       "published": true,
-      "order": 11,
+      "order": 21,
       "color": "#2f4a6d",
       "image": "",
       "tagline": "Citrus, incense and sandalwood - the formal option",
@@ -297,13 +373,31 @@
       "concentration": "Eau de Parfum",
       "origin": "France",
       "notes": {
-        "top": ["Grapefruit", "Lemon", "Mint", "Pink pepper"],
-        "heart": ["Ginger", "Nutmeg", "Jasmine"],
-        "base": ["Incense", "Vetiver", "Cedar", "Sandalwood"]
+        "top": [
+          "Grapefruit",
+          "Lemon",
+          "Mint",
+          "Pink pepper"
+        ],
+        "heart": [
+          "Ginger",
+          "Nutmeg",
+          "Jasmine"
+        ],
+        "base": [
+          "Incense",
+          "Vetiver",
+          "Cedar",
+          "Sandalwood"
+        ]
       },
       "longevity": "8-10 hours",
       "season": "Year-round",
-      "occasions": ["Office", "Formal", "Evening"],
+      "occasions": [
+        "Office",
+        "Formal",
+        "Evening"
+      ],
       "asin": "",
       "amazonUrl": "",
       "price": null,
@@ -335,7 +429,7 @@
       "brand": "Armaf",
       "isSarkar": false,
       "published": true,
-      "order": 12,
+      "order": 10,
       "color": "#2b3a4a",
       "image": "",
       "tagline": "The value benchmark - huge performance for the money",
@@ -344,13 +438,32 @@
       "concentration": "Eau de Toilette",
       "origin": "UAE",
       "notes": {
-        "top": ["Lemon", "Blackcurrant", "Apple", "Bergamot", "Pineapple"],
-        "heart": ["Birch", "Jasmine", "Rose"],
-        "base": ["Musk", "Vanilla", "Ambergris", "Patchouli"]
+        "top": [
+          "Lemon",
+          "Blackcurrant",
+          "Apple",
+          "Bergamot",
+          "Pineapple"
+        ],
+        "heart": [
+          "Birch",
+          "Jasmine",
+          "Rose"
+        ],
+        "base": [
+          "Musk",
+          "Vanilla",
+          "Ambergris",
+          "Patchouli"
+        ]
       },
       "longevity": "10+ hours",
       "season": "Year-round, best in cooler weather",
-      "occasions": ["Evening", "Weddings", "Night out"],
+      "occasions": [
+        "Evening",
+        "Weddings",
+        "Night out"
+      ],
       "asin": "",
       "amazonUrl": "",
       "price": null,
@@ -374,6 +487,168 @@
       "bestFor": "Big occasions on a sensible budget",
       "handsOnReview": "",
       "rating": null,
+      "faq": [
+        {
+          "q": "Is Club de Nuit Intense Man a clone of Creed Aventus?",
+          "a": "It is widely described as a close interpretation rather than an exact copy — the same fruity-smoky blueprint of pineapple, blackcurrant and birch, at a small fraction of the price. Side by side the Creed is smoother and better blended, but the resemblance is real and the performance is comparable."
+        },
+        {
+          "q": "How long does Club de Nuit Intense Man last?",
+          "a": "It is one of the strongest performers at any price — commonly 10 hours or more, with heavy projection in the first two. Two sprays is genuinely enough."
+        }
+      ]
+    },
+    {
+      "slug": "armaf-club-de-nuit-sillage",
+      "name": "Club de Nuit Sillage",
+      "brand": "Armaf",
+      "isSarkar": false,
+      "published": true,
+      "order": 11,
+      "color": "#4a6b7c",
+      "image": "",
+      "tagline": "The lighter, fresher Club de Nuit",
+      "family": "Fresh woody",
+      "size": "105 ml",
+      "concentration": "Eau de Parfum",
+      "origin": "UAE",
+      "notes": {
+        "top": [],
+        "heart": [],
+        "base": []
+      },
+      "longevity": "8+ hours",
+      "season": "Year-round, good in heat",
+      "occasions": [
+        "Everyday",
+        "Office",
+        "Summer"
+      ],
+      "asin": "",
+      "amazonUrl": "",
+      "price": null,
+      "mrp": null,
+      "priceUpdatedAt": "",
+      "summary": "A brighter, more wearable sibling to Club de Nuit Intense — same house style, dialled back for daytime and hot weather.",
+      "analysis": [
+        "Sillage takes the Club de Nuit signature and makes it lighter. Where Intense Man is smoky and heavy, this leans fresher and cleaner, which makes it the better choice for daytime, for offices, and for Indian summers where the Intense can become too much.",
+        "It is still an Armaf, so performance remains strong for the money. If you own Intense Man and want something from the same family you can wear to work, this is the pairing."
+      ],
+      "pros": [
+        "Much more wearable in heat than Club de Nuit Intense",
+        "Strong performance for the price",
+        "Office-appropriate where the Intense is not"
+      ],
+      "cons": [
+        "Less distinctive than Intense Man",
+        "Fresh compositions are more crowded — it stands out less",
+        "Overlaps with Intense if you already own it"
+      ],
+      "bestFor": "Daytime and office wear on a budget",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": []
+    },
+    {
+      "slug": "armaf-club-de-nuit-urban-man-elixir",
+      "name": "Club de Nuit Urban Man Elixir",
+      "brand": "Armaf",
+      "isSarkar": false,
+      "published": true,
+      "order": 12,
+      "color": "#6b4a2e",
+      "image": "",
+      "tagline": "Warm, spicy and sweet — the winter Club de Nuit",
+      "family": "Amber spicy",
+      "size": "105 ml",
+      "concentration": "Eau de Parfum",
+      "origin": "UAE",
+      "notes": {
+        "top": [],
+        "heart": [],
+        "base": []
+      },
+      "longevity": "10+ hours",
+      "season": "Cooler weather, evenings",
+      "occasions": [
+        "Evening",
+        "Winter",
+        "Weddings"
+      ],
+      "asin": "",
+      "amazonUrl": "",
+      "price": null,
+      "mrp": null,
+      "priceUpdatedAt": "",
+      "summary": "The warm, sweet, spicy end of the Club de Nuit range. Built for cold evenings and occasions rather than daily wear.",
+      "analysis": [
+        "Urban Man Elixir sits at the opposite end of the range from Sillage: rich, sweet and spicy rather than fresh. It is squarely an evening and cold-weather fragrance, and it projects hard.",
+        "The Elixir concentration means a little goes a long way. In Indian summer heat it will be overwhelming — save it for winter, weddings and air-conditioned evenings."
+      ],
+      "pros": [
+        "Excellent cold-weather and occasion performance",
+        "Very long-lasting even by Armaf standards",
+        "Rich and warm without being expensive"
+      ],
+      "cons": [
+        "Far too heavy for daytime or hot weather",
+        "Sweetness is polarising",
+        "Easy to over-apply — one or two sprays maximum"
+      ],
+      "bestFor": "Winter evenings and wedding season",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": []
+    },
+    {
+      "slug": "armaf-tres-nuit",
+      "name": "Tres Nuit",
+      "brand": "Armaf",
+      "isSarkar": false,
+      "published": true,
+      "order": 13,
+      "color": "#3d6b8a",
+      "image": "",
+      "tagline": "Clean citrus and cedar at a giveaway price",
+      "family": "Woody aromatic",
+      "size": "105 ml",
+      "concentration": "Eau de Toilette",
+      "origin": "UAE",
+      "notes": {
+        "top": [],
+        "heart": [],
+        "base": []
+      },
+      "longevity": "6-8 hours",
+      "season": "Year-round",
+      "occasions": [
+        "Office",
+        "Everyday",
+        "College"
+      ],
+      "asin": "",
+      "amazonUrl": "",
+      "price": null,
+      "mrp": null,
+      "priceUpdatedAt": "",
+      "summary": "A clean citrus-and-cedar composition widely bought as an affordable stand-in for Bleu de Chanel. The cheapest sensible office fragrance in this catalogue.",
+      "analysis": [
+        "Tres Nuit is the entry point to Armaf and one of the most-bought fragrances in its price band in India. The structure is fresh citrus over dry woods - inoffensive, clean and easy to wear anywhere.",
+        "It is openly inspired by Bleu de Chanel and gets reasonably close for a fraction of the cost, though the materials are thinner and it does not last as long. As a first bottle, a college fragrance, or something to keep in a bag, it is hard to argue with."
+      ],
+      "pros": [
+        "Extremely good value",
+        "Clean and office-safe",
+        "A sensible first fragrance"
+      ],
+      "cons": [
+        "Shorter longevity than the Club de Nuit line",
+        "Thinner materials than the designer it references",
+        "Not distinctive"
+      ],
+      "bestFor": "A first fragrance, or an everyday office bottle that costs nothing to replace",
+      "handsOnReview": "",
+      "rating": null,
       "faq": []
     },
     {
@@ -382,7 +657,7 @@
       "brand": "Versace",
       "isSarkar": false,
       "published": true,
-      "order": 13,
+      "order": 22,
       "color": "#2f7d8c",
       "image": "",
       "tagline": "Mint, apple and vanilla - loud and young",
@@ -391,13 +666,30 @@
       "concentration": "Eau de Toilette",
       "origin": "Italy",
       "notes": {
-        "top": ["Mint", "Green apple", "Lemon"],
-        "heart": ["Tonka bean", "Ambroxan", "Geranium"],
-        "base": ["Vanilla", "Vetiver", "Oakmoss", "Cedar"]
+        "top": [
+          "Mint",
+          "Green apple",
+          "Lemon"
+        ],
+        "heart": [
+          "Tonka bean",
+          "Ambroxan",
+          "Geranium"
+        ],
+        "base": [
+          "Vanilla",
+          "Vetiver",
+          "Oakmoss",
+          "Cedar"
+        ]
       },
       "longevity": "8+ hours",
       "season": "Cooler weather and evenings",
-      "occasions": ["Night out", "Parties", "Date night"],
+      "occasions": [
+        "Night out",
+        "Parties",
+        "Date night"
+      ],
       "asin": "",
       "amazonUrl": "",
       "price": null,
@@ -429,7 +721,7 @@
       "brand": "Paco Rabanne",
       "isSarkar": false,
       "published": true,
-      "order": 14,
+      "order": 23,
       "color": "#c9a227",
       "image": "",
       "tagline": "Cinnamon, leather and unapologetic swagger",
@@ -438,13 +730,30 @@
       "concentration": "Eau de Toilette",
       "origin": "France",
       "notes": {
-        "top": ["Blood mandarin", "Grapefruit", "Mint"],
-        "heart": ["Cinnamon", "Rose", "Spices"],
-        "base": ["Leather", "Amber", "Patchouli", "White wood"]
+        "top": [
+          "Blood mandarin",
+          "Grapefruit",
+          "Mint"
+        ],
+        "heart": [
+          "Cinnamon",
+          "Rose",
+          "Spices"
+        ],
+        "base": [
+          "Leather",
+          "Amber",
+          "Patchouli",
+          "White wood"
+        ]
       },
       "longevity": "8+ hours",
       "season": "Cooler weather, evenings",
-      "occasions": ["Night out", "Parties", "Winter"],
+      "occasions": [
+        "Night out",
+        "Parties",
+        "Winter"
+      ],
       "asin": "",
       "amazonUrl": "",
       "price": null,
@@ -476,7 +785,7 @@
       "brand": "Jean Paul Gaultier",
       "isSarkar": false,
       "published": true,
-      "order": 15,
+      "order": 24,
       "color": "#7fa8c9",
       "image": "",
       "tagline": "Lavender, vanilla and a modern classic",
@@ -485,13 +794,31 @@
       "concentration": "Eau de Toilette",
       "origin": "France",
       "notes": {
-        "top": ["Mint", "Lavender", "Bergamot", "Cardamom"],
-        "heart": ["Cinnamon", "Orange blossom", "Cumin"],
-        "base": ["Vanilla", "Tonka bean", "Sandalwood", "Amber"]
+        "top": [
+          "Mint",
+          "Lavender",
+          "Bergamot",
+          "Cardamom"
+        ],
+        "heart": [
+          "Cinnamon",
+          "Orange blossom",
+          "Cumin"
+        ],
+        "base": [
+          "Vanilla",
+          "Tonka bean",
+          "Sandalwood",
+          "Amber"
+        ]
       },
       "longevity": "8+ hours",
       "season": "Cooler weather, evenings",
-      "occasions": ["Evening", "Date night", "Winter"],
+      "occasions": [
+        "Evening",
+        "Date night",
+        "Winter"
+      ],
       "asin": "",
       "amazonUrl": "",
       "price": null,
@@ -523,7 +850,7 @@
       "brand": "Davidoff",
       "isSarkar": false,
       "published": true,
-      "order": 16,
+      "order": 25,
       "color": "#4f8fb0",
       "image": "",
       "tagline": "The original aquatic - still the best value in fresh",
@@ -532,13 +859,33 @@
       "concentration": "Eau de Toilette",
       "origin": "Switzerland",
       "notes": {
-        "top": ["Mint", "Lavender", "Coriander", "Rosemary"],
-        "heart": ["Sandalwood", "Neroli", "Geranium", "Jasmine"],
-        "base": ["Musk", "Cedar", "Tobacco", "Amber", "Oakmoss"]
+        "top": [
+          "Mint",
+          "Lavender",
+          "Coriander",
+          "Rosemary"
+        ],
+        "heart": [
+          "Sandalwood",
+          "Neroli",
+          "Geranium",
+          "Jasmine"
+        ],
+        "base": [
+          "Musk",
+          "Cedar",
+          "Tobacco",
+          "Amber",
+          "Oakmoss"
+        ]
       },
       "longevity": "5-7 hours",
       "season": "Hot weather, summer",
-      "occasions": ["Everyday", "Summer", "Office"],
+      "occasions": [
+        "Everyday",
+        "Summer",
+        "Office"
+      ],
       "asin": "",
       "amazonUrl": "",
       "price": null,
@@ -570,7 +917,7 @@
       "brand": "Bvlgari",
       "isSarkar": false,
       "published": true,
-      "order": 17,
+      "order": 26,
       "color": "#3a2c2a",
       "image": "",
       "tagline": "Rum, leather and tuberose - genuinely unusual",
@@ -579,13 +926,28 @@
       "concentration": "Eau de Parfum",
       "origin": "Italy",
       "notes": {
-        "top": ["Rum", "Spices"],
-        "heart": ["Leather", "Tuberose", "Iris"],
-        "base": ["Tonka bean", "Benzoin", "Guaiac wood"]
+        "top": [
+          "Rum",
+          "Spices"
+        ],
+        "heart": [
+          "Leather",
+          "Tuberose",
+          "Iris"
+        ],
+        "base": [
+          "Tonka bean",
+          "Benzoin",
+          "Guaiac wood"
+        ]
       },
       "longevity": "8-10 hours",
       "season": "Cool weather, evenings",
-      "occasions": ["Evening", "Formal", "Winter"],
+      "occasions": [
+        "Evening",
+        "Formal",
+        "Winter"
+      ],
       "asin": "",
       "amazonUrl": "",
       "price": null,
