@@ -43,20 +43,22 @@ export function priceBlock(product, { compact = false } = {}) {
  *    the FTC's "clear and conspicuous" test — adjacency to the link matters
  *    more than length.
  */
-export function buyButton(product, { size = 'normal', label = 'Buy on Amazon' } = {}) {
+export function buyButton(product, { size = 'normal' } = {}) {
   const url = buildAmazonUrl(product);
 
   if (!url) {
     return `<span class="btn btn-buy btn-disabled" aria-disabled="true">Coming soon</span>`;
   }
 
+  // "Buy on" + the Amazon logo reads as "Buy on Amazon" to both sighted users
+  // and screen readers, since the logo carries alt="Amazon".
   return `
   <a class="btn btn-buy ${size === 'large' ? 'btn-buy-lg' : ''}"
      href="${esc(url)}"
      target="_blank"
      rel="sponsored nofollow noopener noreferrer"
      data-affiliate="${esc(product.slug)}">
-    ${amazonMark()}<span>${esc(label)}</span>
+    <span class="btn-buy-text">Buy on</span>${amazonMark()}
   </a>`;
 }
 

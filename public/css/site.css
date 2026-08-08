@@ -151,26 +151,29 @@ h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
 .btn-ghost { border-color: var(--line); color: var(--ink); }
 .btn-ghost:hover { border-color: var(--gold-dim); color: var(--gold); }
 
-/* Amazon's own buy-button colours (#FFD814 on #0F1111 text), so the control
-   reads instantly as "this goes to Amazon". */
+/* Amazon's own navy (#232F3E). The official logo's wordmark is white, and the
+   trademark terms forbid recolouring it, so the button colour has to suit the
+   mark rather than the other way round. */
 .btn-buy {
   width: 100%;
-  background: linear-gradient(180deg, #fcdf6d, var(--amz));
-  border: 1px solid #e5a80f;
-  color: #0f1111;
-  box-shadow: 0 4px 16px rgba(240, 173, 46, .22);
+  background: #232f3e;
+  border: 1px solid #3a4a5f;
+  color: #fff;
+  gap: .55rem;
 }
-.btn-buy:hover { background: linear-gradient(180deg, #fde68f, #f5bd4a); color: #0f1111; }
-.btn-buy:active { background: var(--amz-dark); }
-.btn-buy-lg { padding: 1rem 1.6rem; font-size: 1.05rem; }
+.btn-buy:hover { background: #37475a; border-color: #56687f; color: #fff; }
+.btn-buy:active { background: #1b2530; }
+.btn-buy-text { font-weight: 600; }
+.btn-buy-lg { padding: .95rem 1.6rem; }
+
+/* Native logo is 98x34 (ratio 2.88), scaled by height so it never distorts. */
+.amz-logo { height: 21px; width: auto; display: block; }
+.btn-buy-lg .amz-logo { height: 25px; }
 .btn-disabled {
   background: var(--bg-raise); color: var(--ink-dim);
   border: 1px dashed var(--line); box-shadow: none; cursor: default;
 }
 .btn-disabled:hover { transform: none; }
-/* viewBox is 26x12 — keep that ratio or the smile squashes. */
-.amz-icon { width: 26px; height: 12px; flex: none; }
-.btn-buy-lg .amz-icon { width: 30px; height: 14px; }
 
 .ad-note {
   display: block; margin-top: .5rem;
@@ -395,8 +398,8 @@ h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
   .card .price { gap: .35rem; }
 
   /* Keep the CTA on one line in a narrow two-column grid. */
-  .btn-buy { font-size: .82rem; padding: .6rem .7rem; gap: .35rem; white-space: nowrap; }
-  .amz-icon { width: 20px; height: 9px; }
+  .btn-buy { font-size: .82rem; padding: .6rem .7rem; gap: .4rem; white-space: nowrap; }
+  .amz-logo { height: 18px; }
   .card .ad-note { font-size: .66rem; line-height: 1.35; }
   .proscons { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; gap: 1.5rem; }

@@ -113,19 +113,23 @@ export function productImage(product, size = 'card') {
 export const bottleArt = productImage;
 
 /**
- * The Amazon smile mark.
+ * The official Amazon logo.
  *
- * Associates are permitted to use Amazon's marks, but only unaltered and with
- * reasonable spacing - so this is the smile arrow on its own beside the words
- * "Buy on Amazon", rather than a redrawn wordmark. A wonky reproduction of a
- * logo is worse than none. Associates Central provides official button assets
- * if you want the exact branding: drop one in and swap this out.
+ * `public/img/amazon-logo.png` is the genuine mark, taken unaltered from
+ * Amazon's own navigation sprite on amazon.in - the white "amazon" wordmark
+ * with the orange smile, at its native proportions. Associates are licensed to
+ * use Amazon Marks, but only unaltered: do not recolour it, restretch it, or
+ * pull the smile out on its own.
+ *
+ * It is served from our own domain rather than hotlinked, because Amazon's
+ * sprite URL carries a cache-busting token that they rotate - a hotlink would
+ * silently break the button one day.
+ *
+ * The wordmark is white, which is why the buy button uses Amazon's dark navy
+ * rather than the yellow one: white-on-yellow fails contrast, and recolouring
+ * the mark to fix that is not permitted.
  */
 export function amazonMark() {
-  return `<svg class="amz-icon" viewBox="0 0 26 12" aria-hidden="true" focusable="false">
-    <path d="M1.4 8.2c3.6 2.3 7.7 3.4 12.2 3.4 3 0 6.2-.6 9.4-1.9.5-.2.9.3.5.7-2.8 2.3-6.4 3.5-9.7 3.5-4.6 0-8.8-1.7-12-4.6-.3-.2-.1-.6.3-.4z"
-          fill="currentColor" transform="translate(0,-3)"/>
-    <path d="M20.6 5.3c-.5-.6-3-.3-4.1-.1-.3 0-.4-.2-.1-.4 2-1.4 5.2-1 5.6-.5.4.5-.1 3.7-2 5.2-.3.2-.6.1-.4-.2.4-1 1.4-3.3.9-4z"
-          fill="currentColor" transform="translate(0,-3)"/>
-  </svg>`;
+  return `<img class="amz-logo" src="/img/amazon-logo.png" alt="Amazon"
+    width="98" height="34" loading="lazy" decoding="async">`;
 }
