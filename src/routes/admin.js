@@ -5,10 +5,13 @@ import {
 import { summary } from '../analytics.js';
 import { checkPassword, requireAuth, setSessionCookie, clearSessionCookie } from '../auth.js';
 import { isAmazonUrl, isAllowedImage } from '../config.js';
-import { loginPage, dashboardPage, productsPage, productEditPage, helpPage } from '../views/admin.js';
+import { getSettings, saveSettings } from '../settings.js';
+import {
+  loginPage, dashboardPage, productsPage, productEditPage, helpPage, codePage,
+} from '../views/admin.js';
 
 export const adminRouter = express.Router();
-adminRouter.use(express.urlencoded({ extended: false, limit: '256kb' }));
+adminRouter.use(express.urlencoded({ extended: false, limit: '512kb' }));
 
 function send(res, html) {
   res.set('Content-Type', 'text/html; charset=utf-8').send(html);
@@ -72,6 +75,17 @@ adminRouter.get('/', (req, res) => {
 });
 
 adminRouter.get('/help', (req, res) => send(res, helpPage()));
+
+/* -------------------------------------------------- custom code */
+
+adminRouter.get('/code', (req, res) => {
+  send(res, codePage(getSettings(), { flash: req.query.saved ? 'Custom code saved.' : '' }));
+});
+
+adminRouter.post('/code', (req, res) => {
+  saveSettings({ headerCode: req.body.headerCode, footerCode: req.body.footerCode });
+  res.redirect('/admin/code?saved=1');
+});
 
 /* -------------------------------------------------------- products */
 

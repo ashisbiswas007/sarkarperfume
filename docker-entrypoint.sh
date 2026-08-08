@@ -13,4 +13,8 @@ fi
 # Analytics log. Created here so the app never has to handle a missing file.
 [ -f /app/data/events.ndjson ] || : > /app/data/events.ndjson
 
+# Admin-editable settings (custom header/footer code). Lives in the volume so
+# it survives redeploys; the app creates it on demand, this is just belt and braces.
+[ -f /app/data/settings.json ] || echo '{"headerCode":"","footerCode":"","updatedAt":""}' > /app/data/settings.json
+
 exec "$@"

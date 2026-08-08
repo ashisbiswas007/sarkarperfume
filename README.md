@@ -156,6 +156,25 @@ short and next to the button rather than a banner across the top.
 
 ---
 
+## Custom code (`/admin/code`)
+
+Two boxes in the admin panel. Header code is injected immediately before `</head>`, footer code
+immediately before `</body>`, on every public page — never inside the admin panel itself. Saved to
+`data/settings.json`, which lives in the deploy volume, so it survives redeploys and needs no
+code change or restart.
+
+Use it for Search Console verification, gtag, Tag Manager, Meta Pixel, Clarity, chat widgets —
+anything you would normally paste into a theme header.
+
+**It relaxes the content security policy, on purpose.** By default this site blocks all inline
+scripts and every third-party domain, which would stop most pasted snippets from running at all.
+While either box has content, the policy allows inline scripts and any `https` host. Clear both
+boxes and the strict policy returns automatically — verified in both directions.
+
+Two things to keep in mind: a malformed tag is injected raw and can break the page, so check the
+site after saving; and anything that sets cookies makes your
+[privacy policy](src/views/legal.js) inaccurate until you update it.
+
 ## Search Console, Bing and Google Analytics
 
 All three are environment variables — no code editing. Set them in Coolify and redeploy.

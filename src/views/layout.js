@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { config, gaEnabled } from '../config.js';
 import { brands } from '../store.js';
+import { getSettings } from '../settings.js';
 
 const PUBLIC_DIR = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'public');
 
@@ -167,6 +168,11 @@ export function layout({
 }) {
   const url = config.siteUrl + canonical;
 
+  // Custom code from /admin/code. Injected raw and deliberately unescaped -
+  // it is markup by definition. Only reachable by an authenticated admin, and
+  // only rendered on public pages, never inside the admin panel itself.
+  const settings = getSettings();
+
   // A product's own photograph makes a far better social card than the generic
   // site image, and gives the page a real image for Google Images to index.
   const ogImage = image
@@ -202,6 +208,7 @@ export function layout({
 ${config.verification.google ? `<meta name="google-site-verification" content="${esc(config.verification.google)}">` : ''}
 ${config.verification.bing ? `<meta name="msvalidate.01" content="${esc(config.verification.bing)}">` : ''}
 ${schemas.map(jsonLd).join('\n')}
+${settings.headerCode}
 </head>
 <body>
 ${header(canonical)}
@@ -214,6 +221,7 @@ ${
     data-ga="${esc(config.ga.measurementId)}" defer></script>`
     : ''
 }
+${settings.footerCode}
 </body>
 </html>`;
 }

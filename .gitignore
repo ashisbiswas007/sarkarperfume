@@ -5,3 +5,6 @@ node_modules/
 # Runtime analytics data - do not commit visitor events
 data/events.ndjson
 data/session.key
+
+# Admin-editable settings, written at runtime and held in the deploy volume
+data/settings.json

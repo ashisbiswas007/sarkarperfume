@@ -28,6 +28,7 @@ function shell({ title, body, active = '' }) {
   const nav = [
     ['/admin', 'Analytics'],
     ['/admin/products', 'Products & links'],
+    ['/admin/code', 'Custom code'],
     ['/admin/help', 'Compliance checklist'],
   ]
     .map(
@@ -521,6 +522,88 @@ export function productEditPage(product, { isNew = false, flash = '', error = ''
   }`;
 
   return shell({ title: isNew ? 'New perfume' : product.name, body, active: '/admin/products' });
+}
+
+/* ----------------------------------------------------- custom code */
+
+export function codePage(settings, { flash = '' } = {}) {
+  const active = Boolean(settings.headerCode || settings.footerCode);
+
+  const body = `
+  <div class="ahead"><h1>Custom code</h1></div>
+  ${flash ? `<div class="notice notice-ok">${esc(flash)}</div>` : ''}
+
+  <div class="notice">
+    Paste tracking tags, verification meta tags, pixels, chat widgets or any other snippet.
+    Header code goes in just before <code>&lt;/head&gt;</code>, footer code just before
+    <code>&lt;/body&gt;</code>, on every public page. Not on the admin panel.
+  </div>
+
+  ${
+    active
+      ? `<div class="notice notice-warn">
+           <strong>Custom code is active, so the site's content security policy is relaxed.</strong>
+           By default this site blocks all inline scripts and third-party domains, which would stop
+           most pasted snippets from running at all. While either box below has content, inline
+           scripts and any <code>https</code> host are permitted. Clear both boxes and the strict
+           policy comes back automatically.
+         </div>`
+      : ''
+  }
+
+  <form method="post" action="/admin/code">
+    <section class="panel">
+      <h2>Header code <span class="muted">— before &lt;/head&gt;</span></h2>
+      <p class="hint">
+        Google Search Console verification, Google Analytics / gtag, Meta Pixel, Clarity,
+        Tag Manager, custom <code>&lt;style&gt;</code>. Anything that must load early.
+      </p>
+      <textarea id="headerCode" name="headerCode" rows="14" spellcheck="false"
+        class="codearea" placeholder="&lt;!-- e.g. --&gt;
+&lt;meta name=&quot;google-site-verification&quot; content=&quot;...&quot; /&gt;
+&lt;script async src=&quot;https://www.googletagmanager.com/gtag/js?id=G-XXXX&quot;&gt;&lt;/script&gt;">${esc(settings.headerCode)}</textarea>
+    </section>
+
+    <section class="panel">
+      <h2>Footer code <span class="muted">— before &lt;/body&gt;</span></h2>
+      <p class="hint">
+        Chat widgets, remarketing tags, anything that does not need to block rendering.
+        Prefer this over header code where you can — it keeps pages fast.
+      </p>
+      <textarea id="footerCode" name="footerCode" rows="14" spellcheck="false"
+        class="codearea" placeholder="&lt;!-- e.g. chat widget, remarketing tag --&gt;">${esc(settings.footerCode)}</textarea>
+    </section>
+
+    <div class="actions">
+      <button type="submit" class="btn-primary">Save code</button>
+      <a class="btn-ghost" href="/" target="_blank" rel="noopener">View site ↗</a>
+    </div>
+    ${
+      settings.updatedAt
+        ? `<p class="muted">Last saved ${esc(new Date(settings.updatedAt).toLocaleString('en-IN'))}</p>`
+        : ''
+    }
+  </form>
+
+  <section class="panel">
+    <h2>Before you paste</h2>
+    <ul class="checklist">
+      <li><strong>A broken tag breaks the page.</strong> This is injected raw, so unbalanced
+        quotes or a missing <code>&lt;/script&gt;</code> can take the layout down. Save, then open
+        the site in a new tab and check.</li>
+      <li><strong>Anything setting cookies needs disclosing.</strong> Your
+        <a href="/privacy" target="_blank" rel="noopener">privacy policy</a> currently tells
+        visitors what you do and do not set. Add a pixel or tracker here and that page becomes
+        inaccurate unless you update it — which matters under India's DPDP Act, and to Google.</li>
+      <li><strong>Every tag costs speed.</strong> Page speed is a ranking factor and this site is
+        currently fast because it loads nothing third-party. Add what earns its place.</li>
+      <li><strong>Amazon's rules still apply.</strong> No pop-ups, pop-unders or interstitials over
+        affiliate links, and nothing that obscures where a link goes — both breach the Associates
+        Operating Agreement.</li>
+    </ul>
+  </section>`;
+
+  return shell({ title: 'Custom code', body, active: '/admin/code' });
 }
 
 /* ---------------------------------------------------- compliance help */
