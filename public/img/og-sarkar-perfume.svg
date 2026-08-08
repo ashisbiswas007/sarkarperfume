@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0c0a0d"/>
+      <stop offset="100%" stop-color="#1a1420"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="18%" cy="0%" r="70%">
+      <stop offset="0%" stop-color="#d3af68" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#d3af68" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bottle" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#e8c98a"/>
+      <stop offset="100%" stop-color="#a8873f"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <g transform="translate(880 150)">
+    <rect x="52" y="0" width="56" height="34" rx="6" fill="#8a723f"/>
+    <rect x="0" y="42" width="160" height="230" rx="26" fill="url(#bottle)"/>
+    <rect x="0" y="42" width="160" height="58" rx="26" fill="#f0dcb0" opacity="0.55"/>
+    <text x="80" y="185" font-family="Georgia, serif" font-size="52" font-weight="bold"
+          fill="#0c0a0d" text-anchor="middle">S</text>
+  </g>
+
+  <text x="80" y="200" font-family="Helvetica, Arial, sans-serif" font-size="22"
+        letter-spacing="6" fill="#d3af68">INDEPENDENT REVIEW · 2026</text>
+
+  <text x="80" y="290" font-family="Georgia, serif" font-size="76" font-weight="bold" fill="#f2eee9">Sarkar Perfume</text>
+  <text x="80" y="372" font-family="Georgia, serif" font-size="46" fill="#b8afa6">Orion · Noble · Throne · Regal</text>
+
+  <text x="80" y="450" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#8b8279">
+    All four fragrances from Bhuvan Bam&#8217;s brand, reviewed
+  </text>
+
+  <rect x="80" y="510" width="380" height="2" fill="#2a2431"/>
+  <text x="80" y="560" font-family="Helvetica, Arial, sans-serif" font-size="24" fill="#d3af68">
+    sarkarperfume.com
+  </text>
+</svg>

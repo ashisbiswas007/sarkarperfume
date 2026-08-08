@@ -1,0 +1,305 @@
+{
+  "_readme": "Source of truth for every product on the site. Edit through /admin rather than by hand where possible. NOTE: there is deliberately NO price field - the Amazon Associates Operating Agreement forbids displaying prices unless they are served live by Amazon's own API with a retrieval timestamp. We say 'check price on Amazon' instead.",
+  "products": [
+    {
+      "slug": "sarkar-orion",
+      "name": "Orion",
+      "brand": "Sarkar",
+      "isSarkar": true,
+      "published": true,
+      "order": 1,
+      "tagline": "Citrus, lavender and early wins",
+      "family": "Fresh aromatic with a soft floral heart",
+      "size": "100 ml (3.38 fl oz)",
+      "concentration": "Parfum · 25% oil concentration",
+      "origin": "Formulated in France",
+      "notes": {
+        "top": [
+          "Lavender",
+          "Lemon"
+        ],
+        "heart": [
+          "Geranium",
+          "Rose",
+          "Cherry"
+        ],
+        "base": [
+          "Patchouli",
+          "Sandalwood",
+          "Musk"
+        ]
+      },
+      "longevity": "Brand states up to 8 hours",
+      "season": "Best in warm weather, wearable year-round",
+      "occasions": [
+        "Everyday wear",
+        "Workdays",
+        "Morning errands",
+        "Travel"
+      ],
+      "asin": "B0GSZN5SSZ",
+      "amazonUrl": "",
+      "summary": "Orion is the easy, daytime-fresh entry in the Sarkar line: a lemon-and-lavender opening over a rose-geranium heart, landing on patchouli, sandalwood and musk. The most versatile of the four.",
+      "analysis": [
+        "On paper Orion is a modern take on the aromatic fougère - the lavender-and-citrus template that has underpinned everyday men's fragrance since Jicky, here made unisex and softened considerably. The lemon does the early lifting, lavender gives it that clean, slightly herbal spine, and the pairing reads bright without tipping into the sharp, cheap citrus that dominates this price bracket in India.",
+        "The interesting decision is the heart. Geranium and rose are both classically 'fougère adjacent' - geranium in particular has a green, rosy, faintly minty facet that bridges lavender to florals without making the whole thing smell like a bouquet. The cherry is the outlier. Used in small doses cherry adds a slightly sweet, almond-tinged roundness rather than an obvious fruit note, and it is likely there to stop the composition reading austere.",
+        "The base is where the 25% concentration should pay off. Patchouli, sandalwood and musk is a grounded, skin-close trio; sandalwood in particular gives a creamy finish that carries lavender well. This is a base built for longevity rather than projection, which is consistent with the brand's 8-hour claim - expect it to sit close to the skin in the back half rather than fill a room.",
+        "Positioning-wise, Orion is the safest of the four and the one to start with if you are buying blind. It is the least likely to clash with an office, a commute or a warm Indian afternoon, and the least likely to be the wrong choice as a gift."
+      ],
+      "pros": [
+        "The most versatile of the four - office, daytime and warm weather all work",
+        "Lavender-citrus opening is broadly liked and genuinely unisex",
+        "Sandalwood and musk base is a step up from the synthetic-woody finish common at this price",
+        "Sensible blind-buy or first Sarkar"
+      ],
+      "cons": [
+        "The safest and least distinctive scent in the range",
+        "Fresh citrus openings are inherently short-lived - the character shifts within the first hour",
+        "Close-to-skin in the dry-down, so not the pick if you want projection"
+      ],
+      "bestFor": "Someone who wants one perfume that works every day, and does not want to think about it.",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": [
+        {
+          "q": "Is Sarkar Orion unisex?",
+          "a": "Yes. All four Sarkar fragrances are marketed as unisex, and Orion is the most obviously so - the lavender-citrus-rose structure sits on the neutral ground between traditionally masculine fougère and floral."
+        },
+        {
+          "q": "How long does Sarkar Orion last?",
+          "a": "Sarkar states up to 8 hours. Real-world longevity always depends on skin type, weather and how much you apply - fresh citrus openings in particular fade fastest, so expect the character to change within the first hour and the woody-musk base to carry the rest."
+        },
+        {
+          "q": "Is Orion a good first Sarkar perfume?",
+          "a": "It is the one to start with if you are buying without smelling. It is the most versatile and the least likely to be wrong for an occasion. If you specifically want an evening or wedding scent, Throne and Regal are the better picks."
+        }
+      ]
+    },
+    {
+      "slug": "sarkar-noble",
+      "name": "Noble",
+      "brand": "Sarkar",
+      "isSarkar": true,
+      "published": true,
+      "order": 2,
+      "tagline": "Crisp citrus, spice and quiet authority",
+      "family": "Fresh woody spicy",
+      "size": "100 ml (3.38 fl oz)",
+      "concentration": "Parfum · 25% oil concentration",
+      "origin": "Formulated in France",
+      "notes": {
+        "top": [
+          "Lemon",
+          "Eucalyptus",
+          "Bergamot"
+        ],
+        "heart": [
+          "Pepper",
+          "Cardamom",
+          "Conifer"
+        ],
+        "base": [
+          "Musk",
+          "Cedarwood",
+          "Patchouli"
+        ]
+      },
+      "longevity": "Brand states up to 8 hours",
+      "season": "Year-round, particularly good in humidity",
+      "occasions": [
+        "Office",
+        "Meetings",
+        "First impressions",
+        "Client lunches"
+      ],
+      "asin": "",
+      "amazonUrl": "",
+      "summary": "Noble is the office fragrance of the Sarkar range: a lemon-eucalyptus-bergamot opening, a peppery cardamom and conifer heart, and a dry cedarwood-musk base. Clean and composed rather than loud.",
+      "analysis": [
+        "Noble is the most tightly briefed scent in the line - it is built to do one job, and the note list shows it. The triple-citrus-and-eucalyptus opening is deliberately astringent. Eucalyptus is a bracing, almost medicinal note that reads as 'clean' in the way a well-run room reads as clean, and pairing it with bergamot rather than pure lemon keeps it from smelling like a surface spray.",
+        "The heart is the part worth paying attention to. Pepper and cardamom are dry, aromatic spices rather than warm gourmand ones - cardamom especially has a cool, slightly camphorous edge that extends the eucalyptus rather than fighting it. The conifer note is the smart addition: pine and fir accords give a resinous, outdoorsy transparency that stops the spice from reading heavy in humid weather. This is a composition that has clearly been tested against Indian summers.",
+        "The base drops the brightness entirely and settles into cedarwood, patchouli and musk - dry, woody, unsweetened. There is no vanilla or amber to round it off, which is a discipline choice. It means Noble stays professional to the end instead of turning cosy after four hours.",
+        "Against Orion, the difference is intent. Orion is pleasant; Noble is composed. If your day involves being taken seriously by people sitting across a table from you, Noble is the more considered choice of the two, and the spice-over-wood structure gives it more character than its brief strictly required."
+      ],
+      "pros": [
+        "Genuinely well-judged office scent - present without being noticed",
+        "Eucalyptus and conifer keep it wearable in heat and humidity",
+        "Dry, unsweetened cedar base does not turn cloying late in the day",
+        "More characterful than most 'safe' work fragrances"
+      ],
+      "cons": [
+        "Deliberately restrained - it is not meant to turn heads",
+        "The eucalyptus opening reads sharp or medicinal to some people",
+        "Overlaps with Orion in the daytime-fresh slot; owning both is redundant"
+      ],
+      "bestFor": "Work. Meetings, interviews, and any room where you want to be remembered for what you said.",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": [
+        {
+          "q": "Is Sarkar Noble good for office wear?",
+          "a": "That is exactly what it is designed for. The dry citrus-spice-cedar structure is close-wearing and unsweetened, which is the standard formula for a fragrance that reads professional rather than personal in a shared space."
+        },
+        {
+          "q": "What is the difference between Sarkar Noble and Orion?",
+          "a": "Both are fresh daytime scents, but Orion is softer and slightly floral - lavender, rose and sandalwood. Noble is drier and spicier - eucalyptus, pepper, cardamom and cedarwood, with no floral heart and no sweetness in the base. Orion is the versatile everyday pick; Noble is the sharper, more formal one."
+        },
+        {
+          "q": "Does Sarkar Noble work in hot weather?",
+          "a": "It should be one of the better performers in heat. Eucalyptus and conifer accords stay transparent as temperature rises, whereas warm amber and leather notes - as in Throne and Regal - amplify and can become overwhelming."
+        }
+      ]
+    },
+    {
+      "slug": "sarkar-throne",
+      "name": "Throne",
+      "brand": "Sarkar",
+      "isSarkar": true,
+      "published": true,
+      "order": 3,
+      "tagline": "Smoke, leather and the final say",
+      "family": "Leather amber with a spiced fruity opening",
+      "size": "100 ml (3.38 fl oz)",
+      "concentration": "Parfum · 25% oil concentration",
+      "origin": "Formulated in France",
+      "notes": {
+        "top": [
+          "Cardamom",
+          "Ginger",
+          "Tart raspberry"
+        ],
+        "heart": [
+          "Leather",
+          "Vanilla"
+        ],
+        "base": [
+          "Amber",
+          "Patchouli",
+          "Cedarwood"
+        ]
+      },
+      "longevity": "Brand states up to 10 hours",
+      "season": "Cooler weather and evenings",
+      "occasions": [
+        "Late dinners",
+        "Long drives",
+        "Night out",
+        "Date night"
+      ],
+      "asin": "",
+      "amazonUrl": "",
+      "summary": "Throne is the statement scent of the range and the most expensive: spiced ginger and tart raspberry over a leather-and-vanilla heart, finishing on amber, patchouli and cedarwood. Evening wear, cooler weather.",
+      "analysis": [
+        "Throne is the one doing something. The opening - cardamom, ginger and a tart raspberry - is a recognisably contemporary move: fruity-spicy top notes over leather have driven the last decade of niche-influenced designer perfumery, because the fruit adds an immediate hit of brightness that leather alone cannot provide. The raspberry here is specified as tart rather than jammy, which matters; it keeps the opening from reading sugary.",
+        "The heart is the selling point. Leather paired with vanilla is a deliberately soft leather - not the smoky birch-tar, dark-tobacco kind, but the suede-adjacent, rounded version. Vanilla sands the edges off, which makes Throne considerably more wearable than a leather note usually is, at the cost of some of the bite the marketing language implies. Treat 'smoke' as atmosphere rather than a literal smoky accord.",
+        "Amber, patchouli and cedarwood underneath is a classic warm-woody close, and combined with 25% oil this is the composition in the range most likely to actually deliver its 10-hour claim - amber and patchouli are heavy, slow-evaporating materials that reward high concentration. Expect real projection in the first two hours and a warm skin scent well into the night.",
+        "It is also the priciest of the four, and that appears to be reflected in the materials rather than being arbitrary - leather accords and quality amber are more expensive to build than citrus. If you are buying one Sarkar to be noticed in, this is it. If you work in a small shared office, it is the wrong one."
+      ],
+      "pros": [
+        "The most distinctive and memorable scent in the line",
+        "Soft leather-and-vanilla heart is far more wearable than typical leather fragrances",
+        "Amber-patchouli base is the most likely in the range to genuinely last all evening",
+        "Strong projection - it announces itself"
+      ],
+      "cons": [
+        "The most expensive of the four",
+        "Too warm and too loud for daytime office wear or hot afternoons",
+        "'Smoke' in the marketing oversells it - the leather here is soft, not tarry",
+        "Sweet vanilla-fruit facets will not suit everyone"
+      ],
+      "bestFor": "Evenings out, cold weather, and the occasions where being noticed is the point.",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": [
+        {
+          "q": "Why is Sarkar Throne more expensive than the others?",
+          "a": "Throne sits at a higher price point than Orion, Noble and Regal. Leather accords and quality amber materials cost more to build than citrus and aromatic notes, so the gap is consistent with the composition rather than arbitrary. Check current pricing on Amazon - it changes."
+        },
+        {
+          "q": "Is Sarkar Throne too strong for office wear?",
+          "a": "For most offices, yes. The amber-patchouli-leather structure projects and amplifies in warmth. Noble is the range's office scent; Throne is for evenings and cooler weather. If you do wear it to work, one spray is plenty."
+        },
+        {
+          "q": "Does Sarkar Throne actually smell smoky?",
+          "a": "Based on the composition, expect suede-soft leather rounded with vanilla rather than a genuinely smoky birch-tar or incense accord. 'Smoke' in the brand's copy is describing mood more than materials."
+        }
+      ]
+    },
+    {
+      "slug": "sarkar-regal",
+      "name": "Regal",
+      "brand": "Sarkar",
+      "isSarkar": true,
+      "published": true,
+      "order": 4,
+      "tagline": "Oud, amber and old-world patience",
+      "family": "Oud, smoky, musky",
+      "size": "100 ml (3.38 fl oz)",
+      "concentration": "Parfum · 25% oil concentration",
+      "origin": "Developed in Spain",
+      "notes": {
+        "top": [
+          "Oud",
+          "Labdanum"
+        ],
+        "heart": [
+          "Saffron",
+          "Cedarwood",
+          "Patchouli"
+        ],
+        "base": [
+          "Amber",
+          "Leather",
+          "Musk"
+        ]
+      },
+      "longevity": "Brand states up to 10 hours",
+      "season": "Cool weather, evenings, winter weddings",
+      "occasions": [
+        "Weddings",
+        "Black-tie",
+        "Festivals",
+        "Formal celebrations"
+      ],
+      "asin": "",
+      "amazonUrl": "",
+      "summary": "Regal is the oud in the range: oud and labdanum from the first spray, saffron and cedarwood through the middle, amber, leather and musk underneath. Built for weddings and formal occasions.",
+      "analysis": [
+        "Putting oud in the top notes is an unusual structural choice and tells you what Regal is for. Oud is normally a base material - heavy, slow, something you arrive at. Listing it up top signals that the composition opens dark rather than building to it, so there is no bright introduction to ease you in. That is a confident decision for a mainstream-priced launch, and it is squarely aimed at the Indian and Middle Eastern preference for oud as a formal, celebratory scent.",
+        "Labdanum alongside it is the tell for how this will actually smell. Labdanum is a resin - warm, ambery, slightly leathery and honeyed - and it is the traditional partner that keeps oud from going purely medicinal or barnyard. Together they read rich and balsamic more than austere.",
+        "Saffron in the heart is the classic oud accompaniment, and for good reason: it adds a dry, faintly leathery, slightly metallic glow that lifts oud out of heaviness. This saffron-oud-rose lineage runs through most of modern oud perfumery. Cedarwood and patchouli add structure so the middle does not collapse into pure resin.",
+        "The base - amber, leather, musk - overlaps heavily with Throne's warm close, which makes these two the natural rivals in the range. The difference is the route there: Throne opens fruity and spiced and turns soft-leathery, while Regal opens dark and resinous and stays formal throughout. Throne is a night out. Regal is a wedding.",
+        "One realistic caveat: at this price point the oud will be a reconstructed accord, not distilled agarwood oil, which genuinely costs more per gram than gold. That is completely standard and not a criticism - virtually every oud fragrance under five figures works this way - but set expectations accordingly."
+      ],
+      "pros": [
+        "Genuine oud character at an accessible price point",
+        "Saffron and labdanum keep it warm and rich rather than harsh",
+        "The obvious pick for Indian weddings and formal winter occasions",
+        "Amber-leather-musk base is built to last the full event"
+      ],
+      "cons": [
+        "Opens dark immediately - there is no easy introduction",
+        "Far too heavy for daytime, office or hot weather",
+        "Shares a warm amber-leather base with Throne, so the two overlap",
+        "Reconstructed oud accord, as at any mainstream price - not distilled agarwood"
+      ],
+      "bestFor": "Weddings, receptions and formal winter evenings where the dress code is serious.",
+      "handsOnReview": "",
+      "rating": null,
+      "faq": [
+        {
+          "q": "Is Sarkar Regal real oud?",
+          "a": "It uses an oud accord - a reconstruction built from other materials - rather than distilled agarwood oil. That is standard for every oud fragrance at a mainstream price, because real agarwood oil costs more per gram than gold. It is not a mark against the perfume, just a realistic expectation to set."
+        },
+        {
+          "q": "Sarkar Throne or Sarkar Regal - which should I buy?",
+          "a": "Both are warm evening scents sharing an amber-leather-musk base. Throne opens with spiced fruit and turns into soft leather and vanilla - it is the night-out, date, long-drive option. Regal opens with oud and labdanum and stays formal and resinous - it is the wedding and black-tie option. Buy Throne for social evenings, Regal for ceremonies."
+        },
+        {
+          "q": "Can I wear Sarkar Regal in summer?",
+          "a": "It is not the right tool. Oud, amber and labdanum all amplify in heat, and a fragrance built for a winter wedding becomes overwhelming on a humid afternoon. Orion or Noble are the warm-weather picks in this range."
+        }
+      ]
+    }
+  ]
+}

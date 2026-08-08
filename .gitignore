@@ -1,0 +1,7 @@
+node_modules/
+.env
+*.log
+
+# Runtime analytics data - do not commit visitor events
+data/events.ndjson
+data/session.key
