@@ -13,8 +13,8 @@
   --gold: #d3af68;
   --gold-bright: #e8c98a;
   --gold-dim: #8a723f;
-  --amz: #f0ad2e;
-  --amz-dark: #e08c14;
+  --amz: #ffd814;        /* Amazon buy-button yellow */
+  --amz-dark: #f7ca00;
   --ok: #7fd4a0;
   --radius: 14px;
   --wrap: 1200px;
@@ -151,13 +151,17 @@ h3 { font-size: 1.1rem; margin: 0 0 .4rem; }
 .btn-ghost { border-color: var(--line); color: var(--ink); }
 .btn-ghost:hover { border-color: var(--gold-dim); color: var(--gold); }
 
+/* Amazon's own buy-button colours (#FFD814 on #0F1111 text), so the control
+   reads instantly as "this goes to Amazon". */
 .btn-buy {
   width: 100%;
-  background: linear-gradient(180deg, var(--amz), var(--amz-dark));
-  color: #23180a;
-  box-shadow: 0 4px 16px rgba(224, 140, 20, .2);
+  background: linear-gradient(180deg, #fcdf6d, var(--amz));
+  border: 1px solid #e5a80f;
+  color: #0f1111;
+  box-shadow: 0 4px 16px rgba(240, 173, 46, .22);
 }
-.btn-buy:hover { background: linear-gradient(180deg, #f6bb47, #ec9a1e); color: #23180a; }
+.btn-buy:hover { background: linear-gradient(180deg, #fde68f, #f5bd4a); color: #0f1111; }
+.btn-buy:active { background: var(--amz-dark); }
 .btn-buy-lg { padding: 1rem 1.6rem; font-size: 1.05rem; }
 .btn-disabled {
   background: var(--bg-raise); color: var(--ink-dim);

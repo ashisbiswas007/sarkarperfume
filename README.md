@@ -73,10 +73,15 @@ Anything else is rejected on save and blocked by the site's content security pol
 > so there is no supported way to derive an image URL from an ASIN alone. Scraping images off a
 > product page is prohibited by the Operating Agreement, so this codebase does not do it.
 
-Until you have real photos, every product renders **generated SVG bottle artwork** built from its
-`color` field — so the catalogue looks like a shop from day one, and any product added later
-automatically has an image. If a real image URL later 404s, the site silently falls back to the
-generated artwork rather than showing a broken image.
+**11 of 15 products currently carry real Amazon images**, along with verified ASINs and prices.
+Each one was confirmed by loading its own `/dp/` page and reading the product title — not taken
+from a search-results card, which only exposes the brand name and cannot distinguish a genuine
+listing from a look-alike.
+
+Products without a real image render **generated SVG bottle artwork** built from their `color`
+field, so the catalogue never has a gap. The artwork also sits behind every real photo as a
+fallback: if an Amazon image URL stops resolving, the page swaps to the artwork instead of
+showing a broken image.
 
 Do not copy a brand's product photography from its own website. That is copyright infringement,
 and a separate matter from being allowed to name the brand.
@@ -98,9 +103,12 @@ prints "as of 8 Aug 2026" beneath it plus Amazon's required disclaimer in the fo
   which is always safe.
 - The admin flags any price older than 30 days, and `npm run check` warns about them too.
 
-> **The four Sarkar prices are seeded from the brand's launch pricing, not from Amazon.**
-> Verify each against the live Amazon listing and re-save before you launch. Every other
-> product ships with no price, so it shows "Check price on Amazon" until you set one.
+All 11 linked products carry prices read from their live Amazon listing on 8 Aug 2026. Re-check
+them before launch and periodically after — the admin flags anything over 30 days old.
+
+> **No MRP or discount is shown**, because these listings display a single price with no struck
+> list price. Inventing a "20% off" against a made-up MRP is exactly the kind of claim that gets
+> Associates accounts closed, so the field is left empty unless Amazon actually shows one.
 
 ---
 
@@ -196,12 +204,17 @@ recent. A catalogue that visibly grows and stays accurate is what earns durable 
       (an `amazon.in` tag earns nothing on `amazon.com`)
 - [ ] `SITE_URL=https://sarkarperfume.com` so canonicals and the sitemap are right
 - [ ] `NODE_ENV=production` so static assets cache properly
-- [ ] **Add ASINs** for every product — 14 of 15 currently show "Coming soon"
-- [ ] **Verify every price** against its live Amazon listing and re-save
-- [ ] **Add real product images** once you have PA-API access, or shoot your own
+- [ ] **Add ASINs for the remaining 4 products.** Dior Sauvage, Versace Eros, Bvlgari Man in
+      Black and Armaf Club de Nuit Sillage are unlinked **on purpose** — searching Amazon.in for
+      them surfaced only cheap "inspired by" and "style" dupes, not the genuine article. Linking
+      a counterfeit under a designer name would mislead your customers and put your account at
+      risk. Find the real listings, or unpublish those four.
+- [ ] **Re-verify prices** — all were read on 8 Aug 2026 and drift constantly
 - [ ] Check the note pyramids on the non-Sarkar products against their listings — they come from
-      public reference sources, not from the manufacturers. The three newer Armaf entries ship
-      with empty note lists rather than guessed ones; fill them in from the listing
+      public reference sources, not from the manufacturers. The newer Armaf entries ship with
+      empty note lists rather than guessed ones; fill them in from the listing
+- [ ] Swap in Amazon's official button asset if you want exact branding — Associates Central →
+      Product Links → Banners. It replaces `amazonMark()` in `src/views/bottle.js`
 - [ ] Replace `public/img/og-sarkar-perfume.svg` with a **1200×630 PNG or JPG** —
       WhatsApp, Facebook and X do not render SVG social previews
 - [ ] Run `npm run check` against the live domain
